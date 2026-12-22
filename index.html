@@ -1,1 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOLIX | Resort Oteller İçin QR Misafir Deneyimi ve Operasyon Platformu</title>
+  <meta name="description" content="Uygulama indirmeden çalışan QR tabanlı şezlong siparişi, canlı etkinlik kontenjanı, süreli duyuru ve 4 haneli PIN'li güvenli Kids Club platformu." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            obsidian: '#0B0F0E',
+            emeraldDeep: '#113C30',
+            goldAccent: '#C9A25B',
+            sand: '#F7F5F0',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-obsidian text-white font-sans antialiased selection:bg-goldAccent selection:text-obsidian">
 
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-obsidian/85 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-goldAccent to-amber-700 flex items-center justify-center font-extrabold text-obsidian text-lg">
+          H
+        </div>
+        <span class="text-xl font-bold tracking-widest">HOLIX</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-gray-300">
+        <a href="#modules" class="hover:text-white transition" data-tr="Modüller" data-en="Modules">Modüller</a>
+        <a href="#multilang" class="hover:text-white transition" data-tr="Çoklu Dil & GR" data-en="Multi-Language & GR">Çoklu Dil & GR</a>
+        <a href="#how" class="hover:text-white transition" data-tr="Nasıl Çalışır?" data-en="How It Works">Nasıl Çalışır?</a>
+        <a href="#demo" class="hover:text-white transition" data-tr="İletişim" data-en="Contact">İletişim</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full border border-white/20 text-xs font-semibold hover:border-goldAccent hover:text-goldAccent transition">
+          EN
+        </button>
+        <a href="#demo" class="px-5 py-2.5 rounded-full bg-goldAccent text-obsidian text-sm font-semibold hover:bg-amber-400 transition" data-tr="Demo Talep Et" data-en="Request Demo">
+          Demo Talep Et
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(201,162,91,0.16),transparent_40%),radial-gradient(circle_at_bottom_left,rgba(17,60,48,0.45),transparent_45%)]"></div>
+    <div class="relative max-w-7xl mx-auto px-6 py-24 md:py-32 grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-goldAccent/30 bg-goldAccent/10 text-goldAccent text-xs font-semibold tracking-wide uppercase">
+          <span data-tr="4 & 5 Yıldızlı Resort Oteller İçin B2B Platform" data-en="B2B Platform for 4 & 5-Star Resorts">4 & 5 Yıldızlı Resort Oteller İçin B2B Platform</span>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-tight"
+            data-tr="Saha operasyonunu hızlandırın, misafir memnuniyetini tek QR ile yönetin."
+            data-en="Streamline resort operations and elevate guest experience with a single QR.">
+          Saha operasyonunu hızlandırın, misafir memnuniyetini tek QR ile yönetin.
+        </h1>
+
+        <p class="text-lg text-gray-300 max-w-2xl leading-relaxed"
+           data-tr="HOLIX; dağınık kağıt listelerini, kopuk WhatsApp gruplarını ve uygulama indirme zorunluluğunu ortadan kaldırır. Şezlong siparişi, etkinlik kontenjanı, anlık duyurular ve güvenli Kids Club teslimi tek yönetim panelinde buluşur."
+           data-en="HOLIX replaces scattered paper lists, messy messaging groups, and app-download friction. Sunbed ordering, live activity capacity, instant announcements, and safe Kids Club verification live in one staff dashboard.">
+          HOLIX; dağınık kağıt listelerini, kopuk WhatsApp gruplarını ve uygulama indirme zorunluluğunu ortadan kaldırır. Şezlong siparişi, etkinlik kontenjanı, anlık duyurular ve güvenli Kids Club teslimi tek yönetim panelinde buluşur.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#demo" class="px-7 py-3.5 rounded-full bg-goldAccent text-obsidian font-bold hover:bg-amber-400 transition"
+             data-tr="10 Dakikalık Demo Planla" data-en="Book a 10-Min Live Demo">
+            10 Dakikalık Demo Planla
+          </a>
+          <a href="#modules" class="px-7 py-3.5 rounded-full border border-white/20 text-white font-semibold hover:bg-white/5 transition"
+             data-tr="Özellikleri İncele" data-en="Explore Modules">
+            Özellikleri İncele
+          </a>
+        </div>
+      </div>
+
+      <!-- B2B Panel Preview Card -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-xl p-6 shadow-2xl space-y-5">
+          <div class="flex items-center justify-between border-b border-white/10 pb-4">
+            <div>
+              <p class="text-xs uppercase tracking-widest text-goldAccent font-semibold" data-tr="Canlı Operasyon Özeti" data-en="Live Operations View">Canlı Operasyon Özeti</p>
+              <p class="text-sm text-gray-400">HOLIX Staff Panel</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-medium">● Active</span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+              <div>
+                <p class="font-semibold" data-tr="Şezlong #42 — İçecek Siparişi" data-en="Sunbed #42 — Beverage Order">Şezlong #42 — İçecek Siparişi</p>
+                <p class="text-xs text-gray-400" data-tr="Ana Havuz • 1 dk önce" data-en="Main Pool • 1 min ago">Ana Havuz • 1 dk önce</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 text-xs font-semibold" data-tr="Kuyrukta" data-en="Queued">Kuyrukta</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+              <div>
+                <p class="font-semibold" data-tr="Sunset Yoga — 18:00" data-en="Sunset Yoga — 18:00">Sunset Yoga — 18:00</p>
+                <p class="text-xs text-gray-400" data-tr="Plaj İskelesi • Canlı Kontenjan" data-en="Beach Pier • Live Capacity">Plaj İskelesi • Canlı Kontenjan</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-semibold">14 / 20</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-black/40 border border-white/5 flex items-center justify-between">
+              <div>
+                <p class="font-semibold" data-tr="Kids Club Teslim Doğrulaması" data-en="Kids Club Pickup Verification">Kids Club Teslim Doğrulaması</p>
+                <p class="text-xs text-gray-400" data-tr="Alerji notu aktif • Güvenli çıkış" data-en="Allergy alert active • Safe release">Alerji notu aktif • Güvenli çıkış</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-md bg-goldAccent/20 text-goldAccent text-xs font-semibold">PIN ••••</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-black/40 border border-white/5">
+              <div class="flex items-center justify-between mb-1">
+                <p class="font-semibold" data-tr="Guest Relations (RU → TR)" data-en="Guest Relations (RU → EN)">Guest Relations (RU → TR)</p>
+                <span class="text-[11px] text-emerald-300 font-medium" data-tr="Otomatik Çeviri" data-en="Auto-Translated">Otomatik Çeviri</span>
+              </div>
+              <p class="text-xs text-gray-400" data-tr="Orijinal metin korunur, görevli kendi dilinde yanıtlar." data-en="Original text is preserved; staff replies in their own language.">Orijinal metin korunur, görevli kendi dilinde yanıtlar.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Metrics Strip -->
+  <section class="border-y border-white/10 bg-white/[0.02]">
+    <div class="max-w-7xl mx-auto px-6 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      <div>
+        <p class="text-3xl font-extrabold text-goldAccent">0</p>
+        <p class="text-xs md:text-sm text-gray-400 mt-1" data-tr="Uygulama İndirme Zorunluluğu" data-en="App Downloads Required">Uygulama İndirme Zorunluluğu</p>
+      </div>
+      <div>
+        <p class="text-3xl font-extrabold text-goldAccent">TR • EN • DE • RU</p>
+        <p class="text-xs md:text-sm text-gray-400 mt-1" data-tr="Çoklu Dil & Çift Yönlü Çeviri" data-en="Multi-Language & Two-Way Translation">Çoklu Dil & Çift Yönlü Çeviri</p>
+      </div>
+      <div>
+        <p class="text-3xl font-extrabold text-goldAccent">4-Digit PIN</p>
+        <p class="text-xs md:text-sm text-gray-400 mt-1" data-tr="Güvenli Kids Club Teslimi" data-en="Secure Kids Club Release">Güvenli Kids Club Teslimi</p>
+      </div>
+      <div>
+        <p class="text-3xl font-extrabold text-goldAccent">PWA + QR</p>
+        <p class="text-xs md:text-sm text-gray-400 mt-1" data-tr="Donanımsız Hızlı Devreye Alma" data-en="Zero-Hardware Fast Deployment">Donanımsız Hızlı Devreye Alma</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Core Modules -->
+  <section id="modules" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="max-w-2xl mb-14">
+      <p class="text-goldAccent text-xs font-bold uppercase tracking-widest mb-2" data-tr="Çözüm Modülleri" data-en="Core Modules">Çözüm Modülleri</p>
+      <h2 class="text-3xl md:text-4xl font-bold" data-tr="Otel operasyonunu tek merkezde toplayan 4 güçlü akış" data-en="Four essential resort workflows unified in one platform">Otel operasyonunu tek merkezde toplayan 4 güçlü akış</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="p-8 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-goldAccent/40 transition">
+        <h3 class="text-xl font-bold mb-3" data-tr="1. Şezlong & Alan Siparişi" data-en="1. Sunbed & Area Ordering">1. Şezlong & Alan Siparişi</h3>
+        <p class="text-gray-400 leading-relaxed" data-tr="Misafir bulunduğu şezlong veya masadaki QR kodu okutur. Sipariş tam konum numarasıyla anında ilgili servis personelinin ekranına düşer; yürüyüş ve sipariş kayıpları biter." data-en="Guests scan the QR tied to their exact sunbed or table number. Requests flow straight to staff queues, cutting delays and order mix-ups across pools and beaches.">
+          Misafir bulunduğu şezlong veya masadaki QR kodu okutur. Sipariş tam konum numarasıyla anında ilgili servis personelinin ekranına düşer; yürüyüş ve sipariş kayıpları biter.
+        </p>
+      </div>
+
+      <div class="p-8 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-goldAccent/40 transition">
+        <h3 class="text-xl font-bold mb-3" data-tr="2. Canlı Etkinlik & Kontenjan Yönetimi" data-en="2. Live Activity & Capacity Booking">2. Canlı Etkinlik & Kontenjan Yönetimi</h3>
+        <p class="text-gray-400 leading-relaxed" data-tr="Yoga, spor, atölye ve günlük animasyon etkinliklerinin saatleri ile kalan kontenjanları gerçek zamanlı görünür. Eğitmen ve eğlence müdürleri doluluğu anında yönetir." data-en="Daily yoga, sports, workshops, and animation events display real-time spot counters. Instructors and entertainment managers control capacity effortlessly.">
+          Yoga, spor, atölye ve günlük animasyon etkinliklerinin saatleri ile kalan kontenjanları gerçek zamanlı görünür. Eğitmen ve eğlence müdürleri doluluğu anında yönetir.
+        </p>
+      </div>
+
+      <div class="p-8 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-goldAccent/40 transition">
+        <h3 class="text-xl font-bold mb-3" data-tr="3. Süreli Müdür Duyuru Paneli" data-en="3. Time-Limited Manager Announcements">3. Süreli Müdür Duyuru Paneli</h3>
+        <p class="text-gray-400 leading-relaxed" data-tr="Saat değişikliği, akşam şovu veya özel duyurular saniyeler içinde tüm misafirlere yayınlanır. Süresi dolan duyurular otomatik kapanarak ekranda bilgi kirliliğini önler." data-en="Push schedule changes, evening shows, or urgent updates to every guest in seconds. Expired announcements archive automatically to keep screens clean.">
+          Saat değişikliği, akşam şovu veya özel duyurular saniyeler içinde tüm misafirlere yayınlanır. Süresi dolan duyurular otomatik kapanarak ekranda bilgi kirliliğini önler.
+        </p>
+      </div>
+
+      <div class="p-8 rounded-2xl border border-white/10 bg-white/[0.03] hover:border-goldAccent/40 transition">
+        <h3 class="text-xl font-bold mb-3" data-tr="4. Güvenli Kids Club Yönetimi" data-en="4. Safe Kids Club Management">4. Güvenli Kids Club Yönetimi</h3>
+        <p class="text-gray-400 leading-relaxed" data-tr="Çocukların anlık durumu, alerji/özel not uyarıları yüksek görünürlükle izlenir. Teslim işlemleri 4 haneli tekil PIN kodu doğrulamasıyla kayıt altına alınır." data-en="Track live child status and high-visibility allergy notes. Every pickup is verified with a unique 4-digit PIN code for total family peace of mind.">
+          Çocukların anlık durumu, alerji/özel not uyarıları yüksek görünürlükle izlenir. Teslim işlemleri 4 haneli tekil PIN kodu doğrulamasıyla kayıt altına alınır.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Multi-Language & Guest Relations -->
+  <section id="multilang" class="bg-emeraldDeep/30 border-y border-white/10 py-20">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-5">
+        <p class="text-goldAccent text-xs font-bold uppercase tracking-widest" data-tr="Uluslararası Resortlar İçin" data-en="Built for International Resorts">Uluslararası Resortlar İçin</p>
+        <h2 class="text-3xl md:text-4xl font-bold" data-tr="Guest Relations ekibiniz her dili konuşmasa bile hiçbir şikayet kaybolmaz." data-en="No guest request is ever lost—even when staff doesn't speak the dialect.">Guest Relations ekibiniz her dili konuşmasa bile hiçbir şikayet kaybolmaz.</h2>
+        <p class="text-gray-300 leading-relaxed" data-tr="Misafir kendi dilinde veya bölgesel lehçesiyle yazdığında; sistem görevliye hem çevrilmiş metni hem de orijinal mesajı yan yana gösterir. Görevli kendi bildiği dilde yanıtlar, mesaj misafire kendi dilinde ulaşır." data-en="When a guest writes in their native language or regional dialect, staff sees both the translated message and the preserved original text side by side—and replies in their own language.">
+          Misafir kendi dilinde veya bölgesel lehçesiyle yazdığında; sistem görevliye hem çevrilmiş metni hem de orijinal mesajı yan yana gösterir. Görevli kendi bildiği dilde yanıtlar, mesaj misafire kendi dilinde ulaşır.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-white/10 bg-obsidian/70 p-6 space-y-4">
+        <div class="flex items-center justify-between text-xs text-gray-400">
+          <span data-tr="Çift Katmanlı Mesaj Görünümü" data-en="Dual-Layer Message View">Çift Katmanlı Mesaj Görünümü</span>
+          <span class="text-goldAccent font-semibold">de-AT / es-MX / ru / ar</span>
+        </div>
+        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+          <p class="text-[11px] uppercase text-gray-400 mb-1" data-tr="Çevrilmiş Metin (Görevli Görünümü)" data-en="Translated Text (Staff View)">Çevrilmiş Metin (Görevli Görünümü)</p>
+          <p class="text-sm font-medium" data-tr="“Havuz kenarındaki şemsiyemiz kırık, 22 numaralı şezlongda destek rica ediyoruz.”" data-en="“Our poolside umbrella is broken; we kindly request assistance at sunbed #22.”">“Havuz kenarındaki şemsiyemiz kırık, 22 numaralı şezlongda destek rica ediyoruz.”</p>
+        </div>
+        <div class="p-4 rounded-xl bg-black/40 border border-white/5">
+          <p class="text-[11px] uppercase text-gray-400 mb-1" data-tr="Orijinal Metin (Kayıtlı)" data-en="Original Text (Preserved)">Orijinal Metin (Kayıtlı)</p>
+          <p class="text-sm text-gray-300 italic">“Der Sonnenschirm bei Liege 22 ist kaputt, könnten Sie bitte jemanden schicken?”</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="max-w-7xl mx-auto px-6 py-24">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="text-goldAccent text-xs font-bold uppercase tracking-widest mb-2" data-tr="Hızlı Kurulum" data-en="Fast Deployment">Hızlı Kurulum</p>
+      <h2 class="text-3xl md:text-4xl font-bold" data-tr="Donanım beklemeden 3 adımda yayında" data-en="Go live in 3 steps with zero extra hardware">Donanım beklemeden 3 adımda yayında</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="p-7 rounded-2xl border border-white/10 bg-white/[0.03]">
+        <span class="text-goldAccent font-extrabold text-2xl">01</span>
+        <h3 class="text-lg font-bold mt-3 mb-2" data-tr="Otel & Alan Tanımlama" data-en="Resort & Zone Setup">Otel & Alan Tanımlama</h3>
+        <p class="text-sm text-gray-400" data-tr="Havuz, plaj, Kids Club ve etkinlik noktalarınız için özel QR kodlar oluşturulur." data-en="Generate dedicated QR codes for pools, beach areas, tables, and Kids Club.">Havuz, plaj, Kids Club ve etkinlik noktalarınız için özel QR kodlar oluşturulur.</p>
+      </div>
+      <div class="p-7 rounded-2xl border border-white/10 bg-white/[0.03]">
+        <span class="text-goldAccent font-extrabold text-2xl">02</span>
+        <h3 class="text-lg font-bold mt-3 mb-2" data-tr="Ekip Paneli Erişimi" data-en="Staff Dashboard Access">Ekip Paneli Erişimi</h3>
+        <p class="text-sm text-gray-400" data-tr="Guest Relations, servis, animasyon ve yönetim ekipleri kendi sade ekranlarını anında kullanır." data-en="Guest Relations, service, animation, and management teams work from clean role-based views.">Guest Relations, servis, animasyon ve yönetim ekipleri kendi sade ekranlarını anında kullanır.</p>
+      </div>
+      <div class="p-7 rounded-2xl border border-white/10 bg-white/[0.03]">
+        <span class="text-goldAccent font-extrabold text-2xl">03</span>
+        <h3 class="text-lg font-bold mt-3 mb-2" data-tr="Tek QR ile Tüm Tatil" data-en="One Scan for the Whole Stay">Tek QR ile Tüm Tatil</h3>
+        <p class="text-sm text-gray-400" data-tr="Misafir PWA desteğiyle uygulama indirmeden tüm tatil boyunca hizmetlere tek dokunuşla ulaşır." data-en="With PWA support, guests keep HOLIX on their home screen with zero app store downloads.">Misafir PWA desteğiyle uygulama indirmeden tüm tatil boyunca hizmetlere tek dokunuşla ulaşır.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo / Contact Section -->
+  <section id="demo" class="max-w-4xl mx-auto px-6 pb-24">
+    <div class="rounded-3xl border border-goldAccent/30 bg-gradient-to-br from-emeraldDeep/50 via-obsidian to-obsidian p-8 md:p-14 text-center space-y-6">
+      <p class="text-goldAccent text-xs font-bold uppercase tracking-widest" data-tr="Otel Sahipleri & Yöneticiler İçin" data-en="For Hotel Owners & General Managers">Otel Sahipleri & Yöneticiler İçin</p>
+      <h2 class="text-3xl md:text-4xl font-bold" data-tr="10 dakikalık canlı demo ile HOLIX'i tesisinizde görün." data-en="See HOLIX in action with a 10-minute live demo.">10 dakikalık canlı demo ile HOLIX'i tesisinizde görün.</h2>
+      <p class="text-gray-300 max-w-xl mx-auto" data-tr="Tesisinize özel pilot kurulum ve demo planlamak için doğrudan ekibimizle iletişime geçebilirsiniz." data-en="Reach out to our team directly to schedule a live walkthrough tailored to your resort.">
+        Tesisinize özel pilot kurulum ve demo planlamak için doğrudan ekibimizle iletişime geçebilirsiniz.
+      </p>
+
+      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="mailto:hello@holixhotels.com?subject=HOLIX%20Demo%20Talebi" class="px-8 py-4 rounded-full bg-goldAccent text-obsidian font-bold hover:bg-amber-400 transition">
+          hello@holixhotels.com
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border border-white/20 text-white font-semibold hover:bg-white/5 transition" data-tr="LinkedIn Sayfamız" data-en="LinkedIn Page">
+          LinkedIn Sayfamız
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <p>© 2026 <span class="text-white font-semibold">HOLIX</span> — Guest Experience & Resort Operations Platform</p>
+      <p>holixhotels.com • hello@holixhotels.com</p>
+    </div>
+  </footer>
+
+  <script>
+    let currentLang = 'tr';
+    function toggleLanguage() {
+      currentLang = currentLang === 'tr' ? 'en' : 'tr';
+      document.documentElement.lang = currentLang;
+      document.getElementById('langToggle').textContent = currentLang === 'tr' ? 'EN' : 'TR';
+      document.querySelectorAll('[data-tr][data-en]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+      });
+    }
+  </script>
+</body>
+</html>
