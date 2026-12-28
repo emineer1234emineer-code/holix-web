@@ -1,3 +1,6 @@
+Tamam, yarım kalan `index.html` kodunu **TR • EN • DE • RU • PL** (Polonca/Lehçe dahil), otomatik dil algılama, LinkedIn bağlantın (`[https://www.linkedin.com/in/holix-hotels-809050458/](https://www.linkedin.com/in/holix-hotels-809050458/)`) ve `holixhotels@gmail.com` ile eksiksiz olarak aşağıda veriyorum.
+
+```html
 <!DOCTYPE html>
 <html lang="tr" class="scroll-smooth">
 <head>
@@ -55,18 +58,22 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-holixNavy/80">
-        <a href="#modules" class="hover:text-holixGreen transition" data-tr="Modüller" data-en="Modules">Modüller</a>
-        <a href="#tour" class="hover:text-holixGreen transition" data-tr="Önizleme" data-en="Preview">Önizleme</a>
-        <a href="#plans" class="hover:text-holixGreen transition" data-tr="Modeller" data-en="Plans">Modeller</a>
-        <a href="#faq" class="hover:text-holixGreen transition" data-tr="SSS" data-en="FAQ">SSS</a>
-        <a href="#demo" class="hover:text-holixGreen transition" data-tr="İletişim" data-en="Contact">İletişim</a>
+        <a href="#modules" class="hover:text-holixGreen transition" data-i18n="nav_modules">Modüller</a>
+        <a href="#tour" class="hover:text-holixGreen transition" data-i18n="nav_preview">Önizleme</a>
+        <a href="#plans" class="hover:text-holixGreen transition" data-i18n="nav_plans">Modeller</a>
+        <a href="#faq" class="hover:text-holixGreen transition" data-i18n="nav_faq">SSS</a>
+        <a href="#demo" class="hover:text-holixGreen transition" data-i18n="nav_contact">İletişim</a>
       </nav>
 
       <div class="flex items-center gap-3">
-        <button id="langToggle" onclick="toggleLanguage()" class="px-3.5 py-1.5 rounded-full border border-holixNavy/20 text-xs font-bold text-holixNavy hover:border-holixGreen hover:text-holixGreen transition">
-          EN
-        </button>
-        <a href="#demo" class="px-5 py-2.5 rounded-full bg-holixGreen text-white text-sm font-bold hover:bg-green-700 transition shadow-sm" data-tr="Demo Talep Et" data-en="Request Demo">
+        <select id="langSelect" onchange="setLanguage(this.value)" aria-label="Language" class="px-3 py-1.5 rounded-full border border-holixNavy/20 bg-white text-xs font-bold text-holixNavy hover:border-holixGreen focus:outline-none focus:border-holixGreen cursor-pointer transition">
+          <option value="tr">TR</option>
+          <option value="en">EN</option>
+          <option value="de">DE</option>
+          <option value="ru">RU</option>
+          <option value="pl">PL</option>
+        </select>
+        <a href="#demo" class="px-5 py-2.5 rounded-full bg-holixGreen text-white text-sm font-bold hover:bg-green-700 transition shadow-sm" data-i18n="nav_demo">
           Demo Talep Et
         </a>
       </div>
@@ -79,28 +86,22 @@
       <div class="lg:col-span-7 space-y-6">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-holixGreenLight border border-holixGreen/20 text-holixGreen text-xs font-bold tracking-wide uppercase">
           <span class="w-2 h-2 rounded-full bg-holixGreen"></span>
-          <span data-tr="4 & 5 Yıldızlı Resort Oteller İçin B2B Platform" data-en="B2B Platform for 4 & 5-Star Resorts">4 & 5 Yıldızlı Resort Oteller İçin B2B Platform</span>
+          <span data-i18n="hero_badge">4 & 5 Yıldızlı Resort Oteller İçin B2B Platform</span>
         </div>
 
-        <h1 class="text-4xl md:text-6xl font-black leading-[1.08] tracking-tight text-holixNavy"
-            data-tr="Saha operasyonunu hızlandırın, misafir deneyimini tek QR ile yönetin."
-            data-en="Rethink resort operations. One single QR, zero app downloads.">
+        <h1 class="text-4xl md:text-6xl font-black leading-[1.08] tracking-tight text-holixNavy" data-i18n="hero_title">
           Saha operasyonunu hızlandırın, misafir deneyimini tek QR ile yönetin.
         </h1>
 
-        <p class="text-lg text-slate-600 max-w-2xl leading-relaxed"
-           data-tr="HOLIX; dağınık kağıt listelerini, kopuk WhatsApp gruplarını ve uygulama indirme zorunluluğunu ortadan kaldırır. Şezlong siparişi, canlı etkinlik kontenjanı, süreli duyurular ve 4 haneli PIN'li Kids Club tek panelde buluşur."
-           data-en="HOLIX replaces scattered paper lists, messy messaging groups, and app-download friction. Sunbed ordering, live activity capacity, instant announcements, and secure 4-digit PIN Kids Club verification live in one platform.">
+        <p class="text-lg text-slate-600 max-w-2xl leading-relaxed" data-i18n="hero_desc">
           HOLIX; dağınık kağıt listelerini, kopuk WhatsApp gruplarını ve uygulama indirme zorunluluğunu ortadan kaldırır. Şezlong siparişi, canlı etkinlik kontenjanı, süreli duyurular ve 4 haneli PIN'li Kids Club tek panelde buluşur.
         </p>
 
         <div class="flex flex-wrap gap-4 pt-2">
-          <a href="#demo" class="px-7 py-3.5 rounded-full bg-holixNavy text-white font-bold hover:bg-holixNavyDark transition shadow-md"
-             data-tr="10 Dakikalık Demo Planla" data-en="Book a 10-Min Live Demo">
+          <a href="#demo" class="px-7 py-3.5 rounded-full bg-holixNavy text-white font-bold hover:bg-holixNavyDark transition shadow-md" data-i18n="hero_cta1">
             10 Dakikalık Demo Planla
           </a>
-          <a href="#tour" class="px-7 py-3.5 rounded-full border-2 border-holixNavy/15 bg-white text-holixNavy font-bold hover:border-holixGreen hover:text-holixGreen transition"
-             data-tr="Etkileşimli Önizleme" data-en="Interactive Preview">
+          <a href="#tour" class="px-7 py-3.5 rounded-full border-2 border-holixNavy/15 bg-white text-holixNavy font-bold hover:border-holixGreen hover:text-holixGreen transition" data-i18n="hero_cta2">
             Etkileşimli Önizleme
           </a>
         </div>
@@ -111,7 +112,7 @@
         <div class="rounded-3xl border border-gray-200 bg-white p-6 shadow-xl shadow-holixNavy/5 space-y-5">
           <div class="flex items-center justify-between border-b border-gray-100 pb-4">
             <div>
-              <p class="text-xs uppercase tracking-widest text-holixGreen font-bold" data-tr="Canlı Operasyon Özeti" data-en="Live Operations View">Canlı Operasyon Özeti</p>
+              <p class="text-xs uppercase tracking-widest text-holixGreen font-bold" data-i18n="card_label">Canlı Operasyon Özeti</p>
               <p class="text-sm font-semibold text-holixNavy">HOLIX Staff Panel</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold flex items-center gap-1.5">
@@ -123,34 +124,34 @@
           <div class="space-y-3 text-sm">
             <div class="p-4 rounded-2xl bg-holixSurface border border-gray-100 flex items-center justify-between">
               <div>
-                <p class="font-bold text-holixNavy" data-tr="Şezlong #42 — İçecek Siparişi" data-en="Sunbed #42 — Beverage Order">Şezlong #42 — İçecek Siparişi</p>
-                <p class="text-xs text-slate-500 mt-0.5" data-tr="Ana Havuz • 1 dk önce" data-en="Main Pool • 1 min ago">Ana Havuz • 1 dk önce</p>
+                <p class="font-bold text-holixNavy" data-i18n="card_order">Şezlong #42 — İçecek Siparişi</p>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="card_order_sub">Ana Havuz • 1 dk önce</p>
               </div>
-              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold" data-tr="Kuyrukta" data-en="Queued">Kuyrukta</span>
+              <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold" data-i18n="status_queued">Kuyrukta</span>
             </div>
 
             <div class="p-4 rounded-2xl bg-holixSurface border border-gray-100 flex items-center justify-between">
               <div>
-                <p class="font-bold text-holixNavy" data-tr="Sunset Yoga — 18:00" data-en="Sunset Yoga — 18:00">Sunset Yoga — 18:00</p>
-                <p class="text-xs text-slate-500 mt-0.5" data-tr="Plaj İskelesi • Canlı Kontenjan" data-en="Beach Pier • Live Capacity">Plaj İskelesi • Canlı Kontenjan</p>
+                <p class="font-bold text-holixNavy">Sunset Yoga — 18:00</p>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="card_yoga_sub">Plaj İskelesi • Canlı Kontenjan</p>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-holixGreenLight text-holixGreen text-xs font-bold">14 / 20</span>
             </div>
 
             <div class="p-4 rounded-2xl bg-holixSurface border border-gray-100 flex items-center justify-between">
               <div>
-                <p class="font-bold text-holixNavy" data-tr="Kids Club Teslim Doğrulaması" data-en="Kids Club Pickup Verification">Kids Club Teslim Doğrulaması</p>
-                <p class="text-xs text-slate-500 mt-0.5" data-tr="Alerji notu aktif • Güvenli çıkış" data-en="Allergy alert active • Safe release">Alerji notu aktif • Güvenli çıkış</p>
+                <p class="font-bold text-holixNavy" data-i18n="card_kids">Kids Club Teslim Doğrulaması</p>
+                <p class="text-xs text-slate-500 mt-0.5" data-i18n="card_kids_sub">Alerji notu aktif • Güvenli çıkış</p>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-holixNavy text-white text-xs font-bold tracking-wider">PIN ••••</span>
             </div>
 
             <div class="p-4 rounded-2xl bg-holixGreenLight/60 border border-holixGreen/15">
               <div class="flex items-center justify-between mb-1">
-                <p class="font-bold text-holixNavy" data-tr="Guest Relations (RU → TR)" data-en="Guest Relations (RU → EN)">Guest Relations (RU → TR)</p>
-                <span class="text-[11px] text-holixGreen font-bold" data-tr="Otomatik Çeviri" data-en="Auto-Translated">Otomatik Çeviri</span>
+                <p class="font-bold text-holixNavy">Guest Relations (PL → TR)</p>
+                <span class="text-[11px] text-holixGreen font-bold" data-i18n="card_auto">Otomatik Çeviri</span>
               </div>
-              <p class="text-xs text-slate-600" data-tr="Orijinal metin korunur, görevli kendi dilinde yanıtlar." data-en="Original text is preserved; staff replies in their own language.">Orijinal metin korunur, görevli kendi dilinde yanıtlar.</p>
+              <p class="text-xs text-slate-600" data-i18n="card_auto_sub">Orijinal metin korunur, görevli kendi dilinde yanıtlar.</p>
             </div>
           </div>
         </div>
@@ -163,19 +164,19 @@
     <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
       <div>
         <p class="text-3xl md:text-4xl font-black text-white">0</p>
-        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-tr="Uygulama İndirme Zorunluluğu" data-en="App Downloads Required">Uygulama İndirme Zorunluluğu</p>
+        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-i18n="stat_1">Uygulama İndirme Zorunluluğu</p>
       </div>
       <div>
-        <p class="text-2xl md:text-3xl font-black text-emerald-400">TR • EN • DE • RU</p>
-        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-tr="Çoklu Dil & Çift Yönlü Çeviri" data-en="Multi-Language & Two-Way Translation">Çoklu Dil & Çift Yönlü Çeviri</p>
+        <p class="text-xl md:text-2xl font-black text-emerald-400">TR • EN • DE • RU • PL</p>
+        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-i18n="stat_2">20+ Dil & Çift Yönlü Çeviri</p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-black text-white">4-Digit PIN</p>
-        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-tr="Güvenli Kids Club Teslimi" data-en="Secure Kids Club Release">Güvenli Kids Club Teslimi</p>
+        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-i18n="stat_3">Güvenli Kids Club Teslimi</p>
       </div>
       <div>
         <p class="text-2xl md:text-3xl font-black text-emerald-400">PWA + QR</p>
-        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-tr="Donanımsız Hızlı Devreye Alma" data-en="Zero-Hardware Fast Deployment">Donanımsız Hızlı Devreye Alma</p>
+        <p class="text-xs md:text-sm text-blue-100/80 mt-1 font-medium" data-i18n="stat_4">Donanımsız Hızlı Devreye Alma</p>
       </div>
     </div>
   </section>
@@ -183,23 +184,23 @@
   <!-- Interactive Product Tour -->
   <section id="tour" class="max-w-7xl mx-auto px-6 pt-24 pb-10">
     <div class="text-center max-w-2xl mx-auto mb-10">
-      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Etkileşimli Önizleme" data-en="Interactive Preview">Etkileşimli Önizleme</p>
-      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Sistemin sahada nasıl aktığını görün" data-en="See how HOLIX flows on the resort floor">Sistemin sahada nasıl aktığını görün</h2>
+      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-i18n="tour_kicker">Etkileşimli Önizleme</p>
+      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-i18n="tour_title">Sistemin sahada nasıl aktığını görün</h2>
     </div>
 
     <div class="flex flex-wrap justify-center gap-3 mb-8">
-      <button onclick="switchTab('guest')" id="tab-guest" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixNavy text-white transition" data-tr="1. Misafir QR Ekranı" data-en="1. Guest QR View">1. Misafir QR Ekranı</button>
-      <button onclick="switchTab('staff')" id="tab-staff" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixSurface text-holixNavy hover:bg-gray-200 transition" data-tr="2. Servis Kuyruğu" data-en="2. Staff Service Queue">2. Servis Kuyruğu</button>
-      <button onclick="switchTab('kids')" id="tab-kids" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixSurface text-holixNavy hover:bg-gray-200 transition" data-tr="3. Kids Club PIN" data-en="3. Kids Club PIN">3. Kids Club PIN</button>
+      <button onclick="switchTab('guest')" id="tab-guest" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixNavy text-white transition" data-i18n="tab_guest">1. Misafir QR Ekranı</button>
+      <button onclick="switchTab('staff')" id="tab-staff" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixSurface text-holixNavy hover:bg-gray-200 transition" data-i18n="tab_staff">2. Servis Kuyruğu</button>
+      <button onclick="switchTab('kids')" id="tab-kids" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixSurface text-holixNavy hover:bg-gray-200 transition" data-i18n="tab_kids">3. Kids Club PIN</button>
     </div>
 
     <div class="rounded-3xl border border-gray-200 bg-holixSurface p-6 md:p-10">
       <!-- Tab: Guest -->
       <div id="panel-guest" class="tour-panel grid md:grid-cols-2 gap-8 items-center">
         <div class="space-y-4">
-          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-tr="Uygulama İndirme Yok" data-en="Zero App Downloads">Uygulama İndirme Yok</span>
-          <h3 class="text-2xl font-black text-holixNavy" data-tr="Misafir şezlongdaki QR'ı okutur, saniyeler içinde işlem yapar." data-en="Guests scan the sunbed QR and take action in seconds.">Misafir şezlongdaki QR'ı okutur, saniyeler içinde işlem yapar.</h3>
-          <p class="text-slate-600 leading-relaxed" data-tr="Oda numarası veya konum bilgisi otomatik eşleşir. İçecek siparişi, havlu talebi, günlük yoga rezervasyonu veya Guest Relations mesajı tek dokunuşla iletilir." data-en="Location tags attach automatically. Beverage orders, towel requests, yoga bookings, or Guest Relations messages are sent in one tap.">Oda numarası veya konum bilgisi otomatik eşleşir. İçecek siparişi, havlu talebi, günlük yoga rezervasyonu veya Guest Relations mesajı tek dokunuşla iletilir.</p>
+          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-i18n="tour_g_badge">Uygulama İndirme Yok</span>
+          <h3 class="text-2xl font-black text-holixNavy" data-i18n="tour_g_title">Misafir şezlongdaki QR'ı okutur, saniyeler içinde işlem yapar.</h3>
+          <p class="text-slate-600 leading-relaxed" data-i18n="tour_g_desc">Konum bilgisi otomatik eşleşir. İçecek siparişi, havlu talebi, günlük yoga rezervasyonu veya Guest Relations mesajı tek dokunuşla iletilir.</p>
         </div>
         <div class="rounded-2xl bg-white border border-gray-200 p-5 shadow-md space-y-3">
           <div class="flex items-center justify-between text-xs font-bold text-slate-400 border-b pb-3">
@@ -207,16 +208,16 @@
             <span>SUNBED #42 • MAIN POOL</span>
           </div>
           <div class="p-3.5 rounded-xl bg-holixGreenLight/70 border border-holixGreen/20 flex items-center justify-between">
-            <span class="text-sm font-bold text-holixNavy" data-tr="Soğuk İçecek & Bar Siparişi" data-en="Cold Drinks & Bar Order">Soğuk İçecek & Bar Siparişi</span>
+            <span class="text-sm font-bold text-holixNavy" data-i18n="tour_g_row1">Soğuk İçecek & Bar Siparişi</span>
             <span class="text-xs font-bold text-holixGreen">→</span>
           </div>
           <div class="p-3.5 rounded-xl bg-holixSurface flex items-center justify-between">
-            <span class="text-sm font-bold text-holixNavy" data-tr="Günün Etkinlikleri (Canlı Kontenjan)" data-en="Today's Activities (Live Spots)">Günün Etkinlikleri (Canlı Kontenjan)</span>
+            <span class="text-sm font-bold text-holixNavy" data-i18n="tour_g_row2">Günün Etkinlikleri (Canlı Kontenjan)</span>
             <span class="text-xs font-bold text-holixNavy/60">14/20</span>
           </div>
           <div class="p-3.5 rounded-xl bg-holixSurface flex items-center justify-between">
-            <span class="text-sm font-bold text-holixNavy" data-tr="Guest Relations'a Yaz (Otomatik Çeviri)" data-en="Message Guest Relations (Auto-Translate)">Guest Relations'a Yaz (Otomatik Çeviri)</span>
-            <span class="text-xs font-bold text-holixNavy/60">TR/EN/DE/RU</span>
+            <span class="text-sm font-bold text-holixNavy" data-i18n="tour_g_row3">Guest Relations'a Yaz (Otomatik Çeviri)</span>
+            <span class="text-xs font-bold text-holixNavy/60">20+</span>
           </div>
         </div>
       </div>
@@ -224,13 +225,13 @@
       <!-- Tab: Staff -->
       <div id="panel-staff" class="tour-panel hidden grid md:grid-cols-2 gap-8 items-center">
         <div class="space-y-4">
-          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-tr="Rol Bazlı Ekran" data-en="Role-Based Dashboard">Rol Bazlı Ekran</span>
-          <h3 class="text-2xl font-black text-holixNavy" data-tr="Her departman yalnızca kendi işini görür." data-en="Every department sees only what matters to them.">Her departman yalnızca kendi işini görür.</h3>
-          <p class="text-slate-600 leading-relaxed" data-tr="Bar ekibi şezlong siparişlerini, eğlence müdürü etkinlik doluluğunu, Guest Relations ise çok dilli talepleri tek sade kuyrukta yönetir; karmaşık Excel ve mesaj grupları biter." data-en="Bar staff manage sunbed orders, entertainment managers track activity capacity, and Guest Relations handles multilingual requests from one clean queue.">Bar ekibi şezlong siparişlerini, eğlence müdürü etkinlik doluluğunu, Guest Relations ise çok dilli talepleri tek sade kuyrukta yönetir; karmaşık Excel ve mesaj grupları biter.</p>
+          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-i18n="tour_s_badge">Rol Bazlı Ekran</span>
+          <h3 class="text-2xl font-black text-holixNavy" data-i18n="tour_s_title">Her departman yalnızca kendi işini görür.</h3>
+          <p class="text-slate-600 leading-relaxed" data-i18n="tour_s_desc">Bar ekibi şezlong siparişlerini, eğlence müdürü etkinlik doluluğunu, Guest Relations ise çok dilli talepleri tek sade kuyrukta yönetir.</p>
         </div>
         <div class="rounded-2xl bg-white border border-gray-200 p-5 shadow-md space-y-3 text-sm">
           <div class="flex items-center justify-between border-b pb-3">
-            <span class="font-bold text-holixNavy" data-tr="Aktif Sipariş Kuyruğu" data-en="Active Service Queue">Aktif Sipariş Kuyruğu</span>
+            <span class="font-bold text-holixNavy" data-i18n="tour_s_head">Aktif Sipariş Kuyruğu</span>
             <span class="text-xs font-bold text-holixGreen">3 open</span>
           </div>
           <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
@@ -238,14 +239,14 @@
               <p class="font-bold text-holixNavy">Sunbed #42 • 2x Iced Latte</p>
               <p class="text-xs text-slate-500">Main Pool • 01:12</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-amber-200 text-amber-900 text-xs font-bold" data-tr="Hazırlanıyor" data-en="Preparing">Hazırlanıyor</span>
+            <span class="px-2.5 py-1 rounded-md bg-amber-200 text-amber-900 text-xs font-bold" data-i18n="status_prep">Hazırlanıyor</span>
           </div>
           <div class="flex items-center justify-between p-3 rounded-xl bg-holixSurface">
             <div>
               <p class="font-bold text-holixNavy">Cabana #05 • Towel Service</p>
               <p class="text-xs text-slate-500">Beach Pier • 00:45</p>
             </div>
-            <span class="px-2.5 py-1 rounded-md bg-holixGreenLight text-holixGreen text-xs font-bold" data-tr="Yeni" data-en="New">Yeni</span>
+            <span class="px-2.5 py-1 rounded-md bg-holixGreenLight text-holixGreen text-xs font-bold" data-i18n="status_new">Yeni</span>
           </div>
         </div>
       </div>
@@ -253,20 +254,20 @@
       <!-- Tab: Kids Club -->
       <div id="panel-kids" class="tour-panel hidden grid md:grid-cols-2 gap-8 items-center">
         <div class="space-y-4">
-          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-tr="Yüksek Güvenlik" data-en="High Security">Yüksek Güvenlik</span>
-          <h3 class="text-2xl font-black text-holixNavy" data-tr="Alerji uyarısı ve 4 haneli PIN ile güvenli teslim." data-en="Allergy alerts and 4-digit PIN pickup verification.">Alerji uyarısı ve 4 haneli PIN ile güvenli teslim.</h3>
-          <p class="text-slate-600 leading-relaxed" data-tr="Çocuk teslim alınırken görevli ebeveynden 4 haneli tekil PIN kodunu doğrular. Özel sağlık ve alerji notları kayıt kartında her zaman görünür kalır." data-en="During pickup, staff verifies the parent's unique 4-digit PIN code. Critical allergy and medical notes remain visibly pinned on the active card.">Çocuk teslim alınırken görevli ebeveynden 4 haneli tekil PIN kodunu doğrular. Özel sağlık ve alerji notları kayıt kartında her zaman görünür kalır.</p>
+          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-i18n="tour_k_badge">Yüksek Güvenlik</span>
+          <h3 class="text-2xl font-black text-holixNavy" data-i18n="tour_k_title">Alerji uyarısı ve 4 haneli PIN ile güvenli teslim.</h3>
+          <p class="text-slate-600 leading-relaxed" data-i18n="tour_k_desc">Çocuk teslim alınırken görevli ebeveynden 4 haneli tekil PIN kodunu doğrular. Özel sağlık ve alerji notları kayıt kartında her zaman görünür kalır.</p>
         </div>
         <div class="rounded-2xl bg-white border border-gray-200 p-6 shadow-md text-center space-y-4">
-          <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-tr="Teslim Doğrulama" data-en="Pickup Verification">Teslim Doğrulama</p>
-          <div class="inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold" data-tr="⚠ Alerji Notu Aktif (Kuruyemiş)" data-en="⚠ Allergy Alert Active (Nuts)">⚠ Alerji Notu Aktif (Kuruyemiş)</div>
+          <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-i18n="tour_k_head">Teslim Doğrulama</p>
+          <div class="inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold" data-i18n="tour_k_allergy">⚠ Alerji Notu Aktif (Kuruyemiş)</div>
           <div class="flex justify-center gap-3 pt-2">
             <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixNavy/20 flex items-center justify-center text-2xl font-black text-holixNavy">4</span>
             <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixNavy/20 flex items-center justify-center text-2xl font-black text-holixNavy">8</span>
             <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixNavy/20 flex items-center justify-center text-2xl font-black text-holixNavy">2</span>
             <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixGreen flex items-center justify-center text-2xl font-black text-holixGreen">9</span>
           </div>
-          <p class="text-xs text-slate-500" data-tr="Sadece doğru PIN girildiğinde çıkış onaylanır." data-en="Release is logged only when the matching PIN is entered.">Sadece doğru PIN girildiğinde çıkış onaylanır.</p>
+          <p class="text-xs text-slate-500" data-i18n="tour_k_note">Sadece doğru PIN girildiğinde çıkış onaylanır.</p>
         </div>
       </div>
     </div>
@@ -275,41 +276,33 @@
   <!-- 4 Core Modules -->
   <section id="modules" class="max-w-7xl mx-auto px-6 py-20">
     <div class="max-w-2xl mb-14">
-      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Çözüm Modülleri" data-en="Core Modules">Çözüm Modülleri</p>
-      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Otel operasyonunu tek merkezde toplayan 4 güçlü akış" data-en="Four essential resort workflows unified in one platform">Otel operasyonunu tek merkezde toplayan 4 güçlü akış</h2>
+      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-i18n="mod_kicker">Çözüm Modülleri</p>
+      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-i18n="mod_title">Otel operasyonunu tek merkezde toplayan 4 güçlü akış</h2>
     </div>
 
     <div class="grid md:grid-cols-2 gap-6">
       <div class="p-8 rounded-3xl border border-gray-200 bg-white hover:border-holixGreen transition shadow-sm hover:shadow-md">
         <div class="w-10 h-10 rounded-xl bg-holixGreenLight text-holixGreen font-black flex items-center justify-center mb-5">01</div>
-        <h3 class="text-xl font-bold text-holixNavy mb-3" data-tr="Şezlong & Alan Siparişi" data-en="Sunbed & Area Ordering">Şezlong & Alan Siparişi</h3>
-        <p class="text-slate-600 leading-relaxed" data-tr="Misafir bulunduğu şezlong veya masadaki QR kodu okutur. Sipariş tam konum numarasıyla anında ilgili servis personelinin ekranına düşer; yürüyüş ve sipariş kayıpları biter." data-en="Guests scan the QR tied to their exact sunbed or table number. Requests flow straight to staff queues, cutting delays and order mix-ups across pools and beaches.">
-          Misafir bulunduğu şezlong veya masadaki QR kodu okutur. Sipariş tam konum numarasıyla anında ilgili servis personelinin ekranına düşer; yürüyüş ve sipariş kayıpları biter.
-        </p>
+        <h3 class="text-xl font-bold text-holixNavy mb-3" data-i18n="m1_title">Şezlong & Alan Siparişi</h3>
+        <p class="text-slate-600 leading-relaxed" data-i18n="m1_desc">Misafir bulunduğu şezlong veya masadaki QR kodu okutur. Sipariş tam konum numarasıyla anında ilgili servis personelinin ekranına düşer.</p>
       </div>
 
       <div class="p-8 rounded-3xl border border-gray-200 bg-white hover:border-holixGreen transition shadow-sm hover:shadow-md">
         <div class="w-10 h-10 rounded-xl bg-holixGreenLight text-holixGreen font-black flex items-center justify-center mb-5">02</div>
-        <h3 class="text-xl font-bold text-holixNavy mb-3" data-tr="Canlı Etkinlik & Kontenjan Yönetimi" data-en="Live Activity & Capacity Booking">Canlı Etkinlik & Kontenjan Yönetimi</h3>
-        <p class="text-slate-600 leading-relaxed" data-tr="Yoga, spor, atölye ve günlük animasyon etkinliklerinin saatleri ile kalan kontenjanları gerçek zamanlı görünür. Eğitmen ve eğlence müdürleri doluluğu anında yönetir." data-en="Daily yoga, sports, workshops, and animation events display real-time spot counters. Instructors and entertainment managers control capacity effortlessly.">
-          Yoga, spor, atölye ve günlük animasyon etkinliklerinin saatleri ile kalan kontenjanları gerçek zamanlı görünür. Eğitmen ve eğlence müdürleri doluluğu anında yönetir.
-        </p>
+        <h3 class="text-xl font-bold text-holixNavy mb-3" data-i18n="m2_title">Canlı Etkinlik & Kontenjan Yönetimi</h3>
+        <p class="text-slate-600 leading-relaxed" data-i18n="m2_desc">Yoga, spor, atölye ve günlük animasyon etkinliklerinin saatleri ile kalan kontenjanları gerçek zamanlı görünür.</p>
       </div>
 
       <div class="p-8 rounded-3xl border border-gray-200 bg-white hover:border-holixGreen transition shadow-sm hover:shadow-md">
         <div class="w-10 h-10 rounded-xl bg-holixGreenLight text-holixGreen font-black flex items-center justify-center mb-5">03</div>
-        <h3 class="text-xl font-bold text-holixNavy mb-3" data-tr="Süreli Müdür Duyuru Paneli" data-en="Time-Limited Manager Announcements">Süreli Müdür Duyuru Paneli</h3>
-        <p class="text-slate-600 leading-relaxed" data-tr="Saat değişikliği, akşam şovu veya özel duyurular saniyeler içinde tüm misafirlere yayınlanır. Süresi dolan duyurular otomatik kapanarak ekranda bilgi kirliliğini önler." data-en="Push schedule changes, evening shows, or urgent updates to every guest in seconds. Expired announcements archive automatically to keep screens clean.">
-          Saat değişikliği, akşam şovu veya özel duyurular saniyeler içinde tüm misafirlere yayınlanır. Süresi dolan duyurular otomatik kapanarak ekranda bilgi kirliliğini önler.
-        </p>
+        <h3 class="text-xl font-bold text-holixNavy mb-3" data-i18n="m3_title">Süreli Müdür Duyuru Paneli</h3>
+        <p class="text-slate-600 leading-relaxed" data-i18n="m3_desc">Saat değişikliği, akşam şovu veya özel duyurular saniyeler içinde yayınlanır. Süresi dolan duyurular otomatik kapanır.</p>
       </div>
 
       <div class="p-8 rounded-3xl border border-gray-200 bg-white hover:border-holixGreen transition shadow-sm hover:shadow-md">
         <div class="w-10 h-10 rounded-xl bg-holixGreenLight text-holixGreen font-black flex items-center justify-center mb-5">04</div>
-        <h3 class="text-xl font-bold text-holixNavy mb-3" data-tr="Güvenli Kids Club Yönetimi" data-en="Safe Kids Club Management">Güvenli Kids Club Yönetimi</h3>
-        <p class="text-slate-600 leading-relaxed" data-tr="Çocukların anlık durumu, alerji ve özel not uyarıları yüksek görünürlükle izlenir. Teslim işlemleri 4 haneli tekil PIN kodu doğrulamasıyla kayıt altına alınır." data-en="Track live child status and high-visibility allergy notes. Every pickup is verified with a unique 4-digit PIN code for total family peace of mind.">
-          Çocukların anlık durumu, alerji ve özel not uyarıları yüksek görünürlükle izlenir. Teslim işlemleri 4 haneli tekil PIN kodu doğrulamasıyla kayıt altına alınır.
-        </p>
+        <h3 class="text-xl font-bold text-holixNavy mb-3" data-i18n="m4_title">Güvenli Kids Club Yönetimi</h3>
+        <p class="text-slate-600 leading-relaxed" data-i18n="m4_desc">Çocukların anlık durumu, alerji ve özel not uyarıları yüksek görünürlükle izlenir. Teslim işlemleri 4 haneli tekil PIN koduyla doğrulanır.</p>
       </div>
     </div>
   </section>
@@ -320,22 +313,22 @@
       <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200">
         <div class="w-10 h-10 shrink-0 rounded-xl bg-holixNavy text-white flex items-center justify-center font-bold">✓</div>
         <div>
-          <h4 class="font-bold text-holixNavy" data-tr="Tesis Bazlı Veri İzolasyonu" data-en="Tenant-Isolated Data">Tesis Bazlı Veri İzolasyonu</h4>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-tr="Her otelin operasyon, personel ve misafir kayıtları diğer tesislerden tamamen izole tutulur." data-en="Each resort's operational, staff, and guest records stay strictly isolated from other properties.">Her otelin operasyon, personel ve misafir kayıtları diğer tesislerden tamamen izole tutulur.</p>
+          <h4 class="font-bold text-holixNavy" data-i18n="sec1_t">Tesis Bazlı Veri İzolasyonu</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="sec1_d">Her otelin operasyon, personel ve misafir kayıtları diğer tesislerden tamamen izole tutulur.</p>
         </div>
       </div>
       <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200">
         <div class="w-10 h-10 shrink-0 rounded-xl bg-holixGreen text-white flex items-center justify-center font-bold">✓</div>
         <div>
-          <h4 class="font-bold text-holixNavy" data-tr="HTTPS & Rol Bazlı Yetki" data-en="HTTPS & Role-Based Access">HTTPS & Rol Bazlı Yetki</h4>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-tr="Tüm trafik şifrelenir; servis, animasyon, Kids Club ve yönetim rolleri birbirinden ayrıdır." data-en="All traffic is encrypted; service, animation, Kids Club, and management roles are strictly separated.">Tüm trafik şifrelenir; servis, animasyon, Kids Club ve yönetim rolleri birbirinden ayrıdır.</p>
+          <h4 class="font-bold text-holixNavy" data-i18n="sec2_t">HTTPS & Rol Bazlı Yetki</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="sec2_d">Tüm trafik şifrelenir; servis, animasyon, Kids Club ve yönetim rolleri birbirinden ayrıdır.</p>
         </div>
       </div>
       <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200">
         <div class="w-10 h-10 shrink-0 rounded-xl bg-holixNavy text-white flex items-center justify-center font-bold">✓</div>
         <div>
-          <h4 class="font-bold text-holixNavy" data-tr="KVKK & GDPR Odaklı Tasarım" data-en="KVKK & GDPR Mindful Design">KVKK & GDPR Odaklı Tasarım</h4>
-          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-tr="Minimum veri prensibiyle çalışır; gereksiz kişisel veri ve uygulama izni talep etmez." data-en="Built on data minimization—no unnecessary personal data or app store permissions.">Minimum veri prensibiyle çalışır; gereksiz kişisel veri ve uygulama izni talep etmez.</p>
+          <h4 class="font-bold text-holixNavy" data-i18n="sec3_t">KVKK & GDPR Odaklı Tasarım</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="sec3_d">Minimum veri prensibiyle çalışır; gereksiz kişisel veri ve uygulama izni talep etmez.</p>
         </div>
       </div>
     </div>
@@ -344,45 +337,30 @@
   <!-- Pilot & Licensing Models -->
   <section id="plans" class="max-w-7xl mx-auto px-6 py-24">
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Kurulum Modelleri" data-en="Deployment Models">Kurulum Modelleri</p>
-      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Tesisinizin ölçeğine uygun esnek yapı" data-en="Flexible plans tailored to your property">Tesisinizin ölçeğine uygun esnek yapı</h2>
+      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-i18n="plan_kicker">Kurulum Modelleri</p>
+      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-i18n="plan_title">Tesisinizin ölçeğine uygun esnek yapı</h2>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
       <div class="p-8 rounded-3xl border border-gray-200 bg-white flex flex-col">
-        <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-tr="Başlangıç" data-en="Starter">Başlangıç</p>
-        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-tr="Pilot Tesis" data-en="Pilot Resort">Pilot Tesis</h3>
-        <p class="text-sm text-slate-600 mb-6" data-tr="Tek bir alanda (havuz, plaj veya Kids Club) hızlı deneme ve ekip uyumu için." data-en="Fast trial and team onboarding in a focused zone like pool, beach, or Kids Club.">Tek bir alanda (havuz, plaj veya Kids Club) hızlı deneme ve ekip uyumu için.</p>
-        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
-          <li data-tr="• QR alan kurulumu" data-en="• QR zone setup">• QR alan kurulumu</li>
-          <li data-tr="• 10 dakikalık ekip eğitimi" data-en="• 10-min staff onboarding">• 10 dakikalık ekip eğitimi</li>
-          <li data-tr="• Doğrudan destek hattı" data-en="• Direct setup support">• Doğrudan destek hattı</li>
-        </ul>
-        <a href="#demo" class="w-full text-center py-3 rounded-full border-2 border-holixNavy/15 font-bold text-sm hover:border-holixGreen hover:text-holixGreen transition" data-tr="Pilot Görüşmesi" data-en="Discuss Pilot">Pilot Görüşmesi</a>
+        <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-i18n="p1_k">Başlangıç</p>
+        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-i18n="p1_t">Pilot Tesis</h3>
+        <p class="text-sm text-slate-600 mb-6" data-i18n="p1_d">Tek bir alanda (havuz, plaj veya Kids Club) hızlı deneme ve ekip uyumu için.</p>
+        <a href="#demo" class="mt-auto w-full text-center py-3 rounded-full border-2 border-holixNavy/15 font-bold text-sm hover:border-holixGreen hover:text-holixGreen transition" data-i18n="p1_cta">Pilot Görüşmesi</a>
       </div>
 
       <div class="p-8 rounded-3xl border-2 border-holixGreen bg-holixGreenLight/30 flex flex-col shadow-lg">
-        <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-tr="En Tercih Edilen" data-en="Most Popular">En Tercih Edilen</p>
-        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-tr="Sezonluk Lisans" data-en="Seasonal License">Sezonluk Lisans</h3>
-        <p class="text-sm text-slate-600 mb-6" data-tr="Tüm tesis genelinde şezlong, etkinlik, duyuru, GR ve Kids Club akışları." data-en="Full-property access covering sunbed orders, activities, GR, and Kids Club.">Tüm tesis genelinde şezlong, etkinlik, duyuru, GR ve Kids Club akışları.</p>
-        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
-          <li data-tr="• Tüm 4 çekirdek modül" data-en="• All 4 core modules">• Tüm 4 çekirdek modül</li>
-          <li data-tr="• Çok dilli çeviri altyapısı" data-en="• Multi-language translation">• Çok dilli çeviri altyapısı</li>
-          <li data-tr="• Sınırsız departman ekranı" data-en="• Unlimited staff screens">• Sınırsız departman ekranı</li>
-        </ul>
-        <a href="#demo" class="w-full text-center py-3 rounded-full bg-holixGreen text-white font-bold text-sm hover:bg-green-700 transition" data-tr="Teklif & Demo İste" data-en="Request Quote & Demo">Teklif & Demo İste</a>
+        <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-i18n="p2_k">En Tercih Edilen</p>
+        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-i18n="p2_t">Sezonluk Lisans</h3>
+        <p class="text-sm text-slate-600 mb-6" data-i18n="p2_d">Tüm tesis genelinde şezlong, etkinlik, duyuru, GR ve Kids Club akışları.</p>
+        <a href="#demo" class="mt-auto w-full text-center py-3 rounded-full bg-holixGreen text-white font-bold text-sm hover:bg-green-700 transition" data-i18n="p2_cta">Teklif & Demo İste</a>
       </div>
 
       <div class="p-8 rounded-3xl border border-gray-200 bg-white flex flex-col">
-        <p class="text-xs font-bold uppercase tracking-widest text-holixNavy/60" data-tr="Kurumsal" data-en="Enterprise">Kurumsal</p>
-        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-tr="Çoklu Tesis / Grup" data-en="Multi-Property Group">Çoklu Tesis / Grup</h3>
-        <p class="text-sm text-slate-600 mb-6" data-tr="Birden fazla oteli olan gruplar için merkezi marka uyarlaması ve özel yapılandırma." data-en="Custom branding and centralized setup for hotel groups operating multiple resorts.">Birden fazla oteli olan gruplar için merkezi marka uyarlaması ve özel yapılandırma.</p>
-        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
-          <li data-tr="• Özel marka teması" data-en="• Custom brand styling">• Özel marka teması</li>
-          <li data-tr="• Tesis bazlı yönetim erişimi" data-en="• Per-property admin access">• Tesis bazlı yönetim erişimi</li>
-          <li data-tr="• Öncelikli geliştirme desteği" data-en="• Priority onboarding">• Öncelikli geliştirme desteği</li>
-        </ul>
-        <a href="#demo" class="w-full text-center py-3 rounded-full border-2 border-holixNavy/15 font-bold text-sm hover:border-holixGreen hover:text-holixGreen transition" data-tr="İletişime Geç" data-en="Contact Us">İletişime Geç</a>
+        <p class="text-xs font-bold uppercase tracking-widest text-holixNavy/60" data-i18n="p3_k">Kurumsal</p>
+        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-i18n="p3_t">Çoklu Tesis / Grup</h3>
+        <p class="text-sm text-slate-600 mb-6" data-i18n="p3_d">Birden fazla oteli olan gruplar için merkezi marka uyarlaması ve özel yapılandırma.</p>
+        <a href="#demo" class="mt-auto w-full text-center py-3 rounded-full border-2 border-holixNavy/15 font-bold text-sm hover:border-holixGreen hover:text-holixGreen transition" data-i18n="p3_cta">İletişime Geç</a>
       </div>
     </div>
   </section>
@@ -391,41 +369,41 @@
   <section id="faq" class="bg-holixSurface border-y border-gray-200 py-20">
     <div class="max-w-4xl mx-auto px-6">
       <div class="text-center mb-12">
-        <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Sıkça Sorulan Sorular" data-en="FAQ">Sıkça Sorulan Sorular</p>
-        <h2 class="text-3xl font-black text-holixNavy" data-tr="Karar vermeden önce merak edilenler" data-en="Common questions before getting started">Karar vermeden önce merak edilenler</h2>
+        <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-i18n="faq_kicker">Sıkça Sorulan Sorular</p>
+        <h2 class="text-3xl font-black text-holixNavy" data-i18n="faq_title">Karar vermeden önce merak edilenler</h2>
       </div>
 
       <div class="space-y-3">
         <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
           <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
-            <span data-tr="Misafirlerin uygulama indirmesi gerekiyor mu?" data-en="Do guests need to download an app?">Misafirlerin uygulama indirmesi gerekiyor mu?</span>
+            <span data-i18n="q1">Misafirlerin uygulama indirmesi gerekiyor mu?</span>
             <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
           </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Hayır. HOLIX tamamen tarayıcı tabanlı (PWA) çalışır; misafir QR kodu okutur ve hiçbir mağaza indirmesi olmadan doğrudan kullanır." data-en="No. HOLIX runs as a browser-based PWA. Guests scan the QR code and start using it immediately with zero app store downloads.">Hayır. HOLIX tamamen tarayıcı tabanlı (PWA) çalışır; misafir QR kodu okutur ve hiçbir mağaza indirmesi olmadan doğrudan kullanır.</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-i18n="a1">Hayır. HOLIX tamamen tarayıcı tabanlı (PWA) çalışır; misafir QR kodu okutur ve hiçbir mağaza indirmesi olmadan doğrudan kullanır.</p>
         </details>
 
         <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
           <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
-            <span data-tr="Kurulum için ekstra donanım veya PMS entegrasyonu şart mı?" data-en="Is extra hardware or PMS integration required?">Kurulum için ekstra donanım veya PMS entegrasyonu şart mı?</span>
+            <span data-i18n="q2">Kurulum için ekstra donanım veya PMS entegrasyonu şart mı?</span>
             <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
           </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Hayır. Personel mevcut telefon veya tabletinden paneli açar. Başlangıçta hiçbir karmaşık PMS entegrasyonu gerekmeden aynı gün yayına alınabilir." data-en="No. Staff uses existing phones or tablets. You can go live quickly without waiting on complex PMS integrations.">Hayır. Personel mevcut telefon veya tabletinden paneli açar. Başlangıçta hiçbir karmaşık PMS entegrasyonu gerekmeden aynı gün yayına alınabilir.</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-i18n="a2">Hayır. Personel mevcut telefon veya tabletinden paneli açar. Başlangıçta karmaşık PMS entegrasyonu gerekmeden hızlıca yayına alınabilir.</p>
         </details>
 
         <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
           <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
-            <span data-tr="Kids Club'da yanlış kişiye teslim riski nasıl önleniyor?" data-en="How does Kids Club prevent unauthorized pickup?">Kids Club'da yanlış kişiye teslim riski nasıl önleniyor?</span>
+            <span data-i18n="q3">Kids Club'da yanlış kişiye teslim riski nasıl önleniyor?</span>
             <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
           </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Her kayıt için 4 haneli tekil PIN kodu oluşturulur. Görevli teslim sırasında bu kodu doğrulamadan çıkış işlemi tamamlanmaz; alerji notları ise ekranda belirgin şekilde yer alır." data-en="Each registration gets a unique 4-digit PIN. Pickup is completed only when staff verifies that PIN, and allergy alerts stay clearly visible.">Her kayıt için 4 haneli tekil PIN kodu oluşturulur. Görevli teslim sırasında bu kodu doğrulamadan çıkış işlemi tamamlanmaz; alerji notları ise ekranda belirgin şekilde yer alır.</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-i18n="a3">Her kayıt için 4 haneli tekil PIN kodu oluşturulur. Görevli teslim sırasında bu kodu doğrulamadan çıkış işlemi tamamlanmaz.</p>
         </details>
 
         <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
           <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
-            <span data-tr="Hangi diller destekleniyor?" data-en="Which languages are supported?">Hangi diller destekleniyor?</span>
+            <span data-i18n="q4">Hangi diller destekleniyor?</span>
             <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
           </summary>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Arayüz ve mesajlaşma akışı başta Türkçe, İngilizce, Almanca ve Rusça olmak üzere uluslararası misafir profillerine uygun çok dilli yapıdadır." data-en="Designed for international resorts, supporting TR, EN, DE, RU and dual-layer translation for guest messages.">Arayüz ve mesajlaşma akışı başta Türkçe, İngilizce, Almanca ve Rusça olmak üzere uluslararası misafir profillerine uygun çok dilli yapıdadır.</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-i18n="a4">Türkçe, İngilizce, Almanca, Rusça ve Polonca (Lehçe) başta olmak üzere uluslararası misafir profillerine uygun 20+ dil ve çift yönlü çeviri yapısı desteklenir.</p>
         </details>
       </div>
     </div>
@@ -435,13 +413,13 @@
   <section id="demo" class="max-w-5xl mx-auto px-6 py-24">
     <div class="rounded-3xl bg-holixNavy text-white p-8 md:p-14 shadow-xl grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-5 space-y-5">
-        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest" data-tr="Otel Sahipleri & Yöneticiler İçin" data-en="For Hotel Owners & General Managers">Otel Sahipleri & Yöneticiler İçin</p>
-        <h2 class="text-3xl font-black leading-tight" data-tr="10 dakikalık canlı demo planlayın." data-en="Schedule a 10-minute live demo.">10 dakikalık canlı demo planlayın.</h2>
-        <p class="text-blue-100/80 text-sm leading-relaxed" data-tr="Formu doldurduğunuzda hazır e-posta taslağı açılır veya doğrudan adresimizi kopyalayıp bize yazabilirsiniz." data-en="Submitting opens a pre-filled email draft, or you can copy our address directly.">Formu doldurduğunuzda hazır e-posta taslağı açılır veya doğrudan adresimizi kopyalayıp bize yazabilirsiniz.</p>
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest" data-i18n="demo_kicker">Otel Sahipleri & Yöneticiler İçin</p>
+        <h2 class="text-3xl font-black leading-tight" data-i18n="demo_title">10 dakikalık canlı demo planlayın.</h2>
+        <p class="text-blue-100/80 text-sm leading-relaxed" data-i18n="demo_desc">Formu doldurduğunuzda hazır e-posta taslağı açılır veya doğrudan adresimizi kopyalayıp bize yazabilirsiniz.</p>
 
         <div class="flex flex-wrap items-center gap-3 pt-2">
           <button onclick="copyEmail()" id="copyBtn" class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-sm font-bold hover:bg-white/20 transition">
-            holixhotels@gmail.com • <span data-tr="Kopyala" data-en="Copy">Kopyala</span>
+            holixhotels@gmail.com • <span data-i18n="btn_copy">Kopyala</span>
           </button>
           <a href="https://www.linkedin.com/in/holix-hotels-809050458/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-white/20 text-sm font-bold hover:bg-white/10 transition">
             LinkedIn
@@ -452,34 +430,34 @@
       <form onsubmit="submitDemoForm(event)" class="lg:col-span-7 bg-white text-holixNavy rounded-2xl p-6 space-y-4">
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold mb-1" data-tr="Ad Soyad" data-en="Full Name">Ad Soyad</label>
+            <label class="block text-xs font-bold mb-1" data-i18n="f_name">Ad Soyad</label>
             <input id="fName" required type="text" placeholder="Ahmet Yılmaz" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1" data-tr="Otel Adı" data-en="Resort / Hotel Name">Otel Adı</label>
+            <label class="block text-xs font-bold mb-1" data-i18n="f_hotel">Otel Adı</label>
             <input id="fHotel" required type="text" placeholder="Grand Resort & Spa" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
           </div>
         </div>
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold mb-1" data-tr="Rolünüz" data-en="Your Role">Rolünüz</label>
+            <label class="block text-xs font-bold mb-1" data-i18n="f_role">Rolünüz</label>
             <select id="fRole" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen bg-white">
-              <option value="General Manager / Owner" data-tr="Genel Müdür / Sahip" data-en="General Manager / Owner">Genel Müdür / Sahip</option>
-              <option value="Guest Relations Manager" data-tr="Guest Relations Müdürü" data-en="Guest Relations Manager">Guest Relations Müdürü</option>
-              <option value="F&B / Operations Manager" data-tr="F&B / Operasyon Müdürü" data-en="F&B / Operations Manager">F&B / Operasyon Müdürü</option>
-              <option value="Entertainment / Animation Manager" data-tr="Eğlence / Animasyon Müdürü" data-en="Entertainment / Animation Manager">Eğlence / Animasyon Müdürü</option>
+              <option value="General Manager / Owner" data-i18n="role_gm">Genel Müdür / Sahip</option>
+              <option value="Guest Relations Manager" data-i18n="role_gr">Guest Relations Müdürü</option>
+              <option value="F&B / Operations Manager" data-i18n="role_fb">F&B / Operasyon Müdürü</option>
+              <option value="Entertainment / Animation Manager" data-i18n="role_ent">Eğlence / Animasyon Müdürü</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1" data-tr="Yaklaşık Oda Sayısı" data-en="Approx. Rooms">Yaklaşık Oda Sayısı</label>
+            <label class="block text-xs font-bold mb-1" data-i18n="f_rooms">Yaklaşık Oda Sayısı</label>
             <input id="fRooms" type="number" min="1" placeholder="250" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1" data-tr="İletişim (E-posta veya Telefon)" data-en="Email or Phone">İletişim (E-posta veya Telefon)</label>
+          <label class="block text-xs font-bold mb-1" data-i18n="f_contact">İletişim (E-posta veya Telefon)</label>
           <input id="fContact" required type="text" placeholder="ornek@otel.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
         </div>
-        <button type="submit" class="w-full py-3.5 rounded-full bg-holixGreen text-white font-bold hover:bg-green-700 transition shadow-sm" data-tr="Demo Talebini Gönder" data-en="Send Demo Request">
+        <button type="submit" class="w-full py-3.5 rounded-full bg-holixGreen text-white font-bold hover:bg-green-700 transition shadow-sm" data-i18n="f_submit">
           Demo Talebini Gönder
         </button>
       </form>
@@ -496,8 +474,8 @@
       <div class="flex flex-wrap items-center gap-5 text-xs font-semibold">
         <a href="https://www.linkedin.com/in/holix-hotels-809050458/" target="_blank" rel="noopener noreferrer" class="hover:text-holixGreen transition">LinkedIn</a>
         <button onclick="openLegal('kvkk')" class="hover:text-holixGreen transition">KVKK</button>
-        <button onclick="openLegal('privacy')" class="hover:text-holixGreen transition" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</button>
-        <button onclick="openLegal('terms')" class="hover:text-holixGreen transition" data-tr="Kullanım Koşulları" data-en="Terms of Use">Kullanım Koşulları</button>
+        <button onclick="openLegal('privacy')" class="hover:text-holixGreen transition" data-i18n="legal_privacy">Gizlilik Politikası</button>
+        <button onclick="openLegal('terms')" class="hover:text-holixGreen transition" data-i18n="legal_terms">Kullanım Koşulları</button>
         <span class="text-slate-400">holixhotels.com • holixhotels@gmail.com</span>
       </div>
     </div>
@@ -512,22 +490,324 @@
       </div>
       <p id="legalBody" class="text-sm text-slate-600 leading-relaxed"></p>
       <div class="text-right pt-2">
-        <button onclick="closeLegal()" class="px-5 py-2 rounded-full bg-holixNavy text-white text-xs font-bold" data-tr="Kapat" data-en="Close">Kapat</button>
+        <button onclick="closeLegal()" class="px-5 py-2 rounded-full bg-holixNavy text-white text-xs font-bold" data-i18n="btn_close">Kapat</button>
       </div>
     </div>
   </div>
 
   <script>
+    const translations = {
+      tr: {
+        nav_modules: "Modüller", nav_preview: "Önizleme", nav_plans: "Modeller", nav_faq: "SSS", nav_contact: "İletişim", nav_demo: "Demo Talep Et",
+        hero_badge: "4 & 5 Yıldızlı Resort Oteller İçin B2B Platform",
+        hero_title: "Saha operasyonunu hızlandırın, misafir deneyimini tek QR ile yönetin.",
+        hero_desc: "HOLIX; dağınık kağıt listelerini, kopuk WhatsApp gruplarını ve uygulama indirme zorunluluğunu ortadan kaldırır. Şezlong siparişi, canlı etkinlik kontenjanı, süreli duyurular ve 4 haneli PIN'li Kids Club tek panelde buluşur.",
+        hero_cta1: "10 Dakikalık Demo Planla", hero_cta2: "Etkileşimli Önizleme",
+        card_label: "Canlı Operasyon Özeti", card_order: "Şezlong #42 — İçecek Siparişi", card_order_sub: "Ana Havuz • 1 dk önce", status_queued: "Kuyrukta",
+        card_yoga_sub: "Plaj İskelesi • Canlı Kontenjan", card_kids: "Kids Club Teslim Doğrulaması", card_kids_sub: "Alerji notu aktif • Güvenli çıkış",
+        card_auto: "Otomatik Çeviri", card_auto_sub: "Orijinal metin korunur, görevli kendi dilinde yanıtlar.",
+        stat_1: "Uygulama İndirme Zorunluluğu", stat_2: "20+ Dil & Çift Yönlü Çeviri", stat_3: "Güvenli Kids Club Teslimi", stat_4: "Donanımsız Hızlı Devreye Alma",
+        tour_kicker: "Etkileşimli Önizleme", tour_title: "Sistemin sahada nasıl aktığını görün",
+        tab_guest: "1. Misafir QR Ekranı", tab_staff: "2. Servis Kuyruğu", tab_kids: "3. Kids Club PIN",
+        tour_g_badge: "Uygulama İndirme Yok", tour_g_title: "Misafir şezlongdaki QR'ı okutur, saniyeler içinde işlem yapar.",
+        tour_g_desc: "Konum bilgisi otomatik eşleşir. İçecek siparişi, havlu talebi, günlük yoga rezervasyonu veya Guest Relations mesajı tek dokunuşla iletilir.",
+        tour_g_row1: "Soğuk İçecek & Bar Siparişi", tour_g_row2: "Günün Etkinlikleri (Canlı Kontenjan)", tour_g_row3: "Guest Relations'a Yaz (Otomatik Çeviri)",
+        tour_s_badge: "Rol Bazlı Ekran", tour_s_title: "Her departman yalnızca kendi işini görür.",
+        tour_s_desc: "Bar ekibi şezlong siparişlerini, eğlence müdürü etkinlik doluluğunu, Guest Relations ise çok dilli talepleri tek sade kuyrukta yönetir.",
+        tour_s_head: "Aktif Sipariş Kuyruğu", status_prep: "Hazırlanıyor", status_new: "Yeni",
+        tour_k_badge: "Yüksek Güvenlik", tour_k_title: "Alerji uyarısı ve 4 haneli PIN ile güvenli teslim.",
+        tour_k_desc: "Çocuk teslim alınırken görevli ebeveynden 4 haneli tekil PIN kodunu doğrular. Özel sağlık ve alerji notları kayıt kartında her zaman görünür kalır.",
+        tour_k_head: "Teslim Doğrulama", tour_k_allergy: "⚠ Alerji Notu Aktif (Kuruyemiş)", tour_k_note: "Sadece doğru PIN girildiğinde çıkış onaylanır.",
+        mod_kicker: "Çözüm Modülleri", mod_title: "Otel operasyonunu tek merkezde toplayan 4 güçlü akış",
+        m1_title: "Şezlong & Alan Siparişi", m1_desc: "Misafir bulunduğu şezlong veya masadaki QR kodu okutur. Sipariş tam konum numarasıyla anında ilgili servis personelinin ekranına düşer.",
+        m2_title: "Canlı Etkinlik & Kontenjan Yönetimi", m2_desc: "Yoga, spor, atölye ve günlük animasyon etkinliklerinin saatleri ile kalan kontenjanları gerçek zamanlı görünür.",
+        m3_title: "Süreli Müdür Duyuru Paneli", m3_desc: "Saat değişikliği, akşam şovu veya özel duyurular saniyeler içinde yayınlanır. Süresi dolan duyurular otomatik kapanır.",
+        m4_title: "Güvenli Kids Club Yönetimi", m4_desc: "Çocukların anlık durumu, alerji ve özel not uyarıları yüksek görünürlükle izlenir. Teslim işlemleri 4 haneli tekil PIN koduyla doğrulanır.",
+        sec1_t: "Tesis Bazlı Veri İzolasyonu", sec1_d: "Her otelin operasyon, personel ve misafir kayıtları diğer tesislerden tamamen izole tutulur.",
+        sec2_t: "HTTPS & Rol Bazlı Yetki", sec2_d: "Tüm trafik şifrelenir; servis, animasyon, Kids Club ve yönetim rolleri birbirinden ayrıdır.",
+        sec3_t: "KVKK & GDPR Odaklı Tasarım", sec3_d: "Minimum veri prensibiyle çalışır; gereksiz kişisel veri ve uygulama izni talep etmez.",
+        plan_kicker: "Kurulum Modelleri", plan_title: "Tesisinizin ölçeğine uygun esnek yapı",
+        p1_k: "Başlangıç", p1_t: "Pilot Tesis", p1_d: "Tek bir alanda (havuz, plaj veya Kids Club) hızlı deneme ve ekip uyumu için.", p1_cta: "Pilot Görüşmesi",
+        p2_k: "En Tercih Edilen", p2_t: "Sezonluk Lisans", p2_d: "Tüm tesis genelinde şezlong, etkinlik, duyuru, GR ve Kids Club akışları.", p2_cta: "Teklif & Demo İste",
+        p3_k: "Kurumsal", p3_t: "Çoklu Tesis / Grup", p3_d: "Birden fazla oteli olan gruplar için merkezi marka uyarlaması ve özel yapılandırma.", p3_cta: "İletişime Geç",
+        faq_kicker: "Sıkça Sorulan Sorular", faq_title: "Karar vermeden önce merak edilenler",
+        q1: "Misafirlerin uygulama indirmesi gerekiyor mu?", a1: "Hayır. HOLIX tamamen tarayıcı tabanlı (PWA) çalışır; misafir QR kodu okutur ve hiçbir mağaza indirmesi olmadan doğrudan kullanır.",
+        q2: "Kurulum için ekstra donanım veya PMS entegrasyonu şart mı?", a2: "Hayır. Personel mevcut telefon veya tabletinden paneli açar. Başlangıçta karmaşık PMS entegrasyonu gerekmeden hızlıca yayına alınabilir.",
+        q3: "Kids Club'da yanlış kişiye teslim riski nasıl önleniyor?", a3: "Her kayıt için 4 haneli tekil PIN kodu oluşturulur. Görevli teslim sırasında bu kodu doğrulamadan çıkış işlemi tamamlanmaz.",
+        q4: "Hangi diller destekleniyor?", a4: "Türkçe, İngilizce, Almanca, Rusça ve Polonca (Lehçe) başta olmak üzere uluslararası misafir profillerine uygun 20+ dil ve çift yönlü çeviri yapısı desteklenir.",
+        demo_kicker: "Otel Sahipleri & Yöneticiler İçin", demo_title: "10 dakikalık canlı demo planlayın.",
+        demo_desc: "Formu doldurduğunuzda hazır e-posta taslağı açılır veya doğrudan adresimizi kopyalayıp bize yazabilirsiniz.",
+        btn_copy: "Kopyala", copied: "Kopyalandı ✓", btn_close: "Kapat",
+        f_name: "Ad Soyad", f_hotel: "Otel Adı", f_role: "Rolünüz", f_rooms: "Yaklaşık Oda Sayısı", f_contact: "İletişim (E-posta veya Telefon)", f_submit: "Demo Talebini Gönder",
+        role_gm: "Genel Müdür / Sahip", role_gr: "Guest Relations Müdürü", role_fb: "F&B / Operasyon Müdürü", role_ent: "Eğlence / Animasyon Müdürü",
+        legal_privacy: "Gizlilik Politikası", legal_terms: "Kullanım Koşulları"
+      },
+      en: {
+        nav_modules: "Modules", nav_preview: "Preview", nav_plans: "Plans", nav_faq: "FAQ", nav_contact: "Contact", nav_demo: "Request Demo",
+        hero_badge: "B2B Platform for 4 & 5-Star Resorts",
+        hero_title: "Rethink resort operations. One single QR, zero app downloads.",
+        hero_desc: "HOLIX replaces scattered paper lists, messy messaging groups, and app-download friction. Sunbed ordering, live activity capacity, announcements, and 4-digit PIN Kids Club verification live in one platform.",
+        hero_cta1: "Book a 10-Min Live Demo", hero_cta2: "Interactive Preview",
+        card_label: "Live Operations View", card_order: "Sunbed #42 — Beverage Order", card_order_sub: "Main Pool • 1 min ago", status_queued: "Queued",
+        card_yoga_sub: "Beach Pier • Live Capacity", card_kids: "Kids Club Pickup Verification", card_kids_sub: "Allergy alert active • Safe release",
+        card_auto: "Auto-Translated", card_auto_sub: "Original text is preserved; staff replies in their own language.",
+        stat_1: "App Downloads Required", stat_2: "20+ Languages & Two-Way Translation", stat_3: "Secure Kids Club Release", stat_4: "Zero-Hardware Fast Deployment",
+        tour_kicker: "Interactive Preview", tour_title: "See how HOLIX flows on the resort floor",
+        tab_guest: "1. Guest QR View", tab_staff: "2. Staff Service Queue", tab_kids: "3. Kids Club PIN",
+        tour_g_badge: "Zero App Downloads", tour_g_title: "Guests scan the sunbed QR and take action in seconds.",
+        tour_g_desc: "Location tags attach automatically. Beverage orders, towel requests, yoga bookings, or Guest Relations messages are sent in one tap.",
+        tour_g_row1: "Cold Drinks & Bar Order", tour_g_row2: "Today's Activities (Live Spots)", tour_g_row3: "Message Guest Relations (Auto-Translate)",
+        tour_s_badge: "Role-Based Dashboard", tour_s_title: "Every department sees only what matters to them.",
+        tour_s_desc: "Bar staff manage sunbed orders, entertainment managers track capacity, and Guest Relations handles multilingual requests from one clean queue.",
+        tour_s_head: "Active Service Queue", status_prep: "Preparing", status_new: "New",
+        tour_k_badge: "High Security", tour_k_title: "Allergy alerts and 4-digit PIN pickup verification.",
+        tour_k_desc: "During pickup, staff verifies the parent's unique 4-digit PIN code. Critical allergy and medical notes remain visibly pinned.",
+        tour_k_head: "Pickup Verification", tour_k_allergy: "⚠ Allergy Alert Active (Nuts)", tour_k_note: "Release is logged only when the matching PIN is entered.",
+        mod_kicker: "Core Modules", mod_title: "Four essential resort workflows unified in one platform",
+        m1_title: "Sunbed & Area Ordering", m1_desc: "Guests scan the QR tied to their exact sunbed or table number. Requests flow straight to staff queues with zero confusion.",
+        m2_title: "Live Activity & Capacity Booking", m2_desc: "Daily yoga, sports, workshops, and animation events display real-time spot counters.",
+        m3_title: "Time-Limited Manager Announcements", m3_desc: "Push schedule changes, evening shows, or urgent updates in seconds. Expired notices archive automatically.",
+        m4_title: "Safe Kids Club Management", m4_desc: "Track live child status and high-visibility allergy notes. Every pickup is verified with a unique 4-digit PIN.",
+        sec1_t: "Tenant-Isolated Data", sec1_d: "Each resort's operational, staff, and guest records stay strictly isolated from other properties.",
+        sec2_t: "HTTPS & Role-Based Access", sec2_d: "All traffic is encrypted; service, animation, Kids Club, and management roles are strictly separated.",
+        sec3_t: "KVKK & GDPR Mindful Design", sec3_d: "Built on data minimization—no unnecessary personal data or app store permissions.",
+        plan_kicker: "Deployment Models", plan_title: "Flexible plans tailored to your property",
+        p1_k: "Starter", p1_t: "Pilot Resort", p1_d: "Fast trial and team onboarding in a focused zone like pool, beach, or Kids Club.", p1_cta: "Discuss Pilot",
+        p2_k: "Most Popular", p2_t: "Seasonal License", p2_d: "Full-property access covering sunbed orders, activities, GR, and Kids Club.", p2_cta: "Request Quote & Demo",
+        p3_k: "Enterprise", p3_t: "Multi-Property Group", p3_d: "Custom branding and centralized setup for hotel groups operating multiple resorts.", p3_cta: "Contact Us",
+        faq_kicker: "FAQ", faq_title: "Common questions before getting started",
+        q1: "Do guests need to download an app?", a1: "No. HOLIX runs as a browser-based PWA. Guests scan the QR code and start immediately with zero app store downloads.",
+        q2: "Is extra hardware or PMS integration required?", a2: "No. Staff uses existing phones or tablets. You can go live quickly without waiting on complex PMS integrations.",
+        q3: "How does Kids Club prevent unauthorized pickup?", a3: "Each registration gets a unique 4-digit PIN. Pickup is completed only when staff verifies that PIN.",
+        q4: "Which languages are supported?", a4: "Turkish, English, German, Russian, Polish, plus 20+ languages with dual-layer auto-translation for guest messages.",
+        demo_kicker: "For Hotel Owners & General Managers", demo_title: "Schedule a 10-minute live demo.",
+        demo_desc: "Submitting opens a pre-filled email draft, or you can copy our address directly.",
+        btn_copy: "Copy", copied: "Copied ✓", btn_close: "Close",
+        f_name: "Full Name", f_hotel: "Resort / Hotel Name", f_role: "Your Role", f_rooms: "Approx. Rooms", f_contact: "Email or Phone", f_submit: "Send Demo Request",
+        role_gm: "General Manager / Owner", role_gr: "Guest Relations Manager", role_fb: "F&B / Operations Manager", role_ent: "Entertainment / Animation Manager",
+        legal_privacy: "Privacy Policy", legal_terms: "Terms of Use"
+      },
+      de: {
+        nav_modules: "Module", nav_preview: "Vorschau", nav_plans: "Modelle", nav_faq: "FAQ", nav_contact: "Kontakt", nav_demo: "Demo anfragen",
+        hero_badge: "B2B-Plattform für 4- & 5-Sterne-Resorts",
+        hero_title: "Resort-Abläufe neu denken. Ein QR-Code, null App-Downloads.",
+        hero_desc: "HOLIX ersetzt Papierlisten und unübersichtliche Chatgruppen. Liegenbestellung, Live-Aktivitäten, zeitgesteuerte Hinweise und ein Kids Club mit 4-stelliger PIN vereint in einer Plattform.",
+        hero_cta1: "10-Min. Live-Demo buchen", hero_cta2: "Interaktive Vorschau",
+        card_label: "Live-Betriebsübersicht", card_order: "Liege #42 — Getränkebestellung", card_order_sub: "Hauptpool • vor 1 Min.", status_queued: "In Warteschlange",
+        card_yoga_sub: "Strandsteg • Live-Kapazität", card_kids: "Kids Club Abholprüfung", card_kids_sub: "Allergiehinweis aktiv • Sicher",
+        card_auto: "Auto-Übersetzt", card_auto_sub: "Originaltext bleibt erhalten; Team antwortet in eigener Sprache.",
+        stat_1: "App-Downloads erforderlich", stat_2: "20+ Sprachen & Übersetzung", stat_3: "Sichere Kids Club Abholung", stat_4: "Schneller Start ohne Hardware",
+        tour_kicker: "Interaktive Vorschau", tour_title: "Sehen Sie HOLIX im Resort-Alltag",
+        tab_guest: "1. Gast-QR-Ansicht", tab_staff: "2. Service-Warteschlange", tab_kids: "3. Kids Club PIN",
+        tour_g_badge: "Keine App nötig", tour_g_title: "Gäste scannen den QR-Code an der Liege und handeln sofort.",
+        tour_g_desc: "Der Standort wird automatisch erkannt. Bestellungen, Handtuchservice, Yoga-Buchung oder Guest Relations per Fingertipp.",
+        tour_g_row1: "Getränke & Bar-Bestellung", tour_g_row2: "Heutige Aktivitäten (Live-Plätze)", tour_g_row3: "Guest Relations schreiben (Auto-Übersetzung)",
+        tour_s_badge: "Rollenbasiertes Panel", tour_s_title: "Jede Abteilung sieht nur ihre eigenen Aufgaben.",
+        tour_s_desc: "Bar, Animation und Guest Relations arbeiten jeweils in einer aufgeräumten Übersicht.",
+        tour_s_head: "Aktive Service-Warteschlange", status_prep: "In Zubereitung", status_new: "Neu",
+        tour_k_badge: "Hohe Sicherheit", tour_k_title: "Allergiehinweise und sichere 4-stellige PIN-Abholung.",
+        tour_k_desc: "Bei der Abholung prüft das Team die eindeutige 4-stellige PIN der Eltern. Wichtige Hinweise bleiben sichtbar.",
+        tour_k_head: "Abholprüfung", tour_k_allergy: "⚠ Allergiehinweis aktiv (Nüsse)", tour_k_note: "Freigabe nur mit korrekter PIN.",
+        mod_kicker: "Kernmodule", mod_title: "Vier zentrale Resort-Abläufe auf einer Plattform",
+        m1_title: "Liegen- & Bereichsbestellung", m1_desc: "Gäste scannen den QR-Code direkt an der Liege oder am Tisch. Bestellungen landen sofort mit Positionsnummer beim Team.",
+        m2_title: "Live-Aktivitäten & Kapazität", m2_desc: "Yoga, Sport und Animation zeigen freie Plätze in Echtzeit.",
+        m3_title: "Zeitgesteuerte Hinweise", m3_desc: "Programmänderungen in Sekunden senden. Abgelaufene Hinweise schließen automatisch.",
+        m4_title: "Sicherer Kids Club", m4_desc: "Live-Status, Allergiehinweise und sichere Abholung per 4-stelliger PIN.",
+        sec1_t: "Mandantengetrennte Daten", sec1_d: "Alle Betriebs- und Gästedaten jedes Resorts bleiben strikt isoliert.",
+        sec2_t: "HTTPS & Rollenrechte", sec2_d: "Verschlüsselte Übertragung und getrennte Rechte je Abteilung.",
+        sec3_t: "DSGVO- & KVKK-orientiert", sec3_d: "Datensparsamkeit ohne unnötige App-Berechtigungen.",
+        plan_kicker: "Einsatzmodelle", plan_title: "Flexible Modelle für Ihr Haus",
+        p1_k: "Einstieg", p1_t: "Pilot-Resort", p1_d: "Schneller Test in einem Fokusbereich wie Pool, Strand oder Kids Club.", p1_cta: "Pilot besprechen",
+        p2_k: "Beliebt", p2_t: "Saisonlizenz", p2_d: "Vollzugriff für das gesamte Resort inklusive aller Module.", p2_cta: "Angebot & Demo",
+        p3_k: "Enterprise", p3_t: "Hotelgruppe", p3_d: "Zentrale Einrichtung und individuelles Branding für mehrere Häuser.", p3_cta: "Kontakt",
+        faq_kicker: "FAQ", faq_title: "Häufige Fragen vor dem Start",
+        q1: "Müssen Gäste eine App herunterladen?", a1: "Nein. HOLIX läuft als PWA direkt im Browser nach dem QR-Scan.",
+        q2: "Ist zusätzliche Hardware nötig?", a2: "Nein. Das Team nutzt vorhandene Smartphones oder Tablets.",
+        q3: "Wie schützt der Kids Club bei der Abholung?", a3: "Jede Anmeldung erhält eine eindeutige 4-stellige PIN.",
+        q4: "Welche Sprachen werden unterstützt?", a4: "Türkisch, Englisch, Deutsch, Russisch, Polnisch sowie 20+ weitere Sprachen mit Übersetzung.",
+        demo_kicker: "Für Hoteliers & Direktoren", demo_title: "10-Minuten-Demo vereinbaren.",
+        demo_desc: "Beim Absenden öffnet sich eine vorbereitete E-Mail oder kopieren Sie unsere Adresse direkt.",
+        btn_copy: "Kopieren", copied: "Kopiert ✓", btn_close: "Schließen",
+        f_name: "Vor- und Nachname", f_hotel: "Hotelname", f_role: "Position", f_rooms: "Zimmeranzahl", f_contact: "E-Mail oder Telefon", f_submit: "Demo anfragen",
+        role_gm: "General Manager / Inhaber", role_gr: "Guest Relations Manager", role_fb: "F&B / Operations Manager", role_ent: "Entertainment Manager",
+        legal_privacy: "Datenschutz", legal_terms: "Nutzungsbedingungen"
+      },
+      ru: {
+        nav_modules: "Модули", nav_preview: "Обзор", nav_plans: "Модели", nav_faq: "FAQ", nav_contact: "Контакты", nav_demo: "Запросить демо",
+        hero_badge: "B2B-платформа для отелей 4★ и 5★",
+        hero_title: "Один QR-код для операций курорта. Без скачивания приложений.",
+        hero_desc: "HOLIX заменяет бумажные списки и чаты. Заказы к шезлонгу, онлайн-квоты мероприятий, уведомления и Kids Club с 4-значным PIN — всё в одной панели.",
+        hero_cta1: "Демо на 10 минут", hero_cta2: "Интерактивный обзор",
+        card_label: "Операции онлайн", card_order: "Шезлонг #42 — Заказ напитков", card_order_sub: "Главный бассейн • 1 мин назад", status_queued: "В очереди",
+        card_yoga_sub: "Пирс • Свободные места", card_kids: "Kids Club: выдача по PIN", card_kids_sub: "Отметка об аллергии • Безопасно",
+        card_auto: "Автоперевод", card_auto_sub: "Оригинал сохраняется; персонал отвечает на своём языке.",
+        stat_1: "Скачиваний приложений", stat_2: "20+ языков и автоперевод", stat_3: "Безопасная выдача в Kids Club", stat_4: "Запуск без оборудования",
+        tour_kicker: "Интерактивный обзор", tour_title: "Как HOLIX работает на территории отеля",
+        tab_guest: "1. Экран гостя (QR)", tab_staff: "2. Очередь заказов", tab_kids: "3. PIN Kids Club",
+        tour_g_badge: "Без приложений", tour_g_title: "Гость сканирует QR на шезлонге и оформляет запрос за секунды.",
+        tour_g_desc: "Локация определяется автоматически. Напитки, полотенца, запись на йогу или сообщение в Guest Relations в один клик.",
+        tour_g_row1: "Заказ напитков и бара", tour_g_row2: "Активности дня (места онлайн)", tour_g_row3: "Написать в Guest Relations (перевод)",
+        tour_s_badge: "Ролевая панель", tour_s_title: "Каждый отдел видит только свои задачи.",
+        tour_s_desc: "Бар, анимация и Guest Relations работают в чистой и понятной очереди без лишнего шума.",
+        tour_s_head: "Активные заказы", status_prep: "Готовится", status_new: "Новый",
+        tour_k_badge: "Безопасность", tour_k_title: "Аллергии и выдача ребёнка по 4-значному PIN.",
+        tour_k_desc: "Сотрудник подтверждает уникальный PIN родителя перед выдачей. Важные заметки всегда на экране.",
+        tour_k_head: "Проверка выдачи", tour_k_allergy: "⚠ Аллергия (орехи)", tour_k_note: "Выдача только при верном PIN.",
+        mod_kicker: "Модули", mod_title: "4 ключевых процесса курорта в одной системе",
+        m1_title: "Заказ к шезлонгу и столику", m1_desc: "QR привязан к точной локации — заказы сразу попадают в очередь обслуживания.",
+        m2_title: "Мероприятия и онлайн-квоты", m2_desc: "Йога, спорт и анимация показывают актуальное число свободных мест.",
+        m3_title: "Срочные объявления", m3_desc: "Изменения расписания публикуются за секунды и автоматически скрываются по истечении времени.",
+        m4_title: "Безопасный Kids Club", m4_desc: "Статус ребёнка, аллергии и контроль выдачи по 4-значному PIN.",
+        sec1_t: "Изоляция данных отеля", sec1_d: "Данные каждого курорта полностью изолированы от других объектов.",
+        sec2_t: "HTTPS и права доступа", sec2_d: "Шифрование трафика и разделение ролей между отделами.",
+        sec3_t: "KVKK и GDPR", sec3_d: "Принцип минимизации данных без лишних разрешений.",
+        plan_kicker: "Модели подключения", plan_title: "Гибкие условия для вашего отеля",
+        p1_k: "Старт", p1_t: "Пилот", p1_d: "Быстрый тест в одной зоне: бассейн, пляж или Kids Club.", p1_cta: "Обсудить пилот",
+        p2_k: "Популярный", p2_t: "Сезонная лицензия", p2_d: "Полный доступ для всего отеля и всех модулей.", p2_cta: "Запросить демо",
+        p3_k: "Сети", p3_t: "Группа отелей", p3_d: "Брендирование и централизованная настройка для нескольких отелей.", p3_cta: "Связаться",
+        faq_kicker: "FAQ", faq_title: "Частые вопросы",
+        q1: "Нужно ли гостям скачивать приложение?", a1: "Нет. HOLIX работает прямо в браузере (PWA) после сканирования QR.",
+        q2: "Нужно ли новое оборудование?", a2: "Нет. Персонал использует обычные смартфоны или планшеты.",
+        q3: "Как защищена выдача в Kids Club?", a3: "Каждой записи назначается уникальный 4-значный PIN.",
+        q4: "Какие языки поддерживаются?", a4: "Турецкий, английский, немецкий, русский, польский и ещё 20+ языков с автопереводом.",
+        demo_kicker: "Для владельцев и управляющих", demo_title: "Назначьте демо на 10 минут.",
+        demo_desc: "Форма откроет готовый черновик письма, либо скопируйте наш адрес.",
+        btn_copy: "Копировать", copied: "Скопировано ✓", btn_close: "Закрыть",
+        f_name: "Имя и фамилия", f_hotel: "Название отеля", f_role: "Должность", f_rooms: "Кол-во номеров", f_contact: "Email или телефон", f_submit: "Отправить запрос",
+        role_gm: "Генеральный директор / Владелец", role_gr: "Руководитель Guest Relations", role_fb: "Менеджер F&B / Операций", role_ent: "Менеджер анимации",
+        legal_privacy: "Конфиденциальность", legal_terms: "Условия использования"
+      },
+      pl: {
+        nav_modules: "Moduły", nav_preview: "Podgląd", nav_plans: "Modele", nav_faq: "FAQ", nav_contact: "Kontakt", nav_demo: "Zamów demo",
+        hero_badge: "Platforma B2B dla resortów 4★ i 5★",
+        hero_title: "Jeden kod QR dla całego resortu. Zero aplikacji do pobierania.",
+        hero_desc: "HOLIX zastępuje papierowe listy i chaos w komunikatorach. Zamówienia na leżak, wolne miejsca na zajęcia, komunikaty czasowe i bezpieczny Kids Club z 4-cyfrowym PIN-em w jednym miejscu.",
+        hero_cta1: "Umów 10-min demo", hero_cta2: "Interaktywny podgląd",
+        card_label: "Operacje na żywo", card_order: "Leżak #42 — Zamówienie napojów", card_order_sub: "Basen główny • 1 min temu", status_queued: "W kolejce",
+        card_yoga_sub: "Molo • Wolne miejsca", card_kids: "Kids Club: odbiór na PIN", card_kids_sub: "Alergia aktywna • Bezpiecznie",
+        card_auto: "Auto-tłumaczenie", card_auto_sub: "Oryginał zostaje zachowany; zespół odpowiada w swoim języku.",
+        stat_1: "Pobrań aplikacji", stat_2: "20+ języków i tłumaczenie", stat_3: "Bezpieczny odbiór w Kids Club", stat_4: "Start bez sprzętu",
+        tour_kicker: "Interaktywny podgląd", tour_title: "Zobacz, jak HOLIX działa w reszcie resortu",
+        tab_guest: "1. Ekran gościa (QR)", tab_staff: "2. Kolejka obsługi", tab_kids: "3. PIN Kids Club",
+        tour_g_badge: "Bez aplikacji", tour_g_title: "Gość skanuje QR na leżaku i działa w kilka sekund.",
+        tour_g_desc: "Lokalizacja przypisuje się automatycznie. Napoje, ręczniki, joga lub kontakt z Guest Relations jednym kliknięciem.",
+        tour_g_row1: "Zamówienia z baru i napoje", tour_g_row2: "Zajęcia dnia (miejsca na żywo)", tour_g_row3: "Napisz do Guest Relations (tłumaczenie)",
+        tour_s_badge: "Panel ról", tour_s_title: "Każdy dział widzi tylko swoje zadania.",
+        tour_s_desc: "Bar, animacje i Guest Relations pracują w przejrzystej kolejce bez zbędnego szumu.",
+        tour_s_head: "Aktywna kolejka", status_prep: "W przygotowaniu", status_new: "Nowe",
+        tour_k_badge: "Bezpieczeństwo", tour_k_title: "Alergie i odbiór dziecka na 4-cyfrowy PIN.",
+        tour_k_desc: "Podczas odbioru obsługa weryfikuje unikalny PIN rodzica. Ważne uwagi pozostają stale widoczne.",
+        tour_k_head: "Weryfikacja odbioru", tour_k_allergy: "⚠ Alergia (orzechy)", tour_k_note: "Wydanie tylko po wpisaniu poprawnego PIN-u.",
+        mod_kicker: "Moduły", mod_title: "4 kluczowe procesy resortu w jednym systemie",
+        m1_title: "Zamówienia na leżak i stolik", m1_desc: "QR przypisany do konkretnego miejsca kieruje zamówienia prosto do obsługi.",
+        m2_title: "Zajęcia i limity na żywo", m2_desc: "Joga, sport i animacje pokazują aktualną liczbę wolnych miejsc.",
+        m3_title: "Komunikaty czasowe", m3_desc: "Zmiany planu publikowane w sekundę i automatycznie zamykane po czasie.",
+        m4_title: "Bezpieczny Kids Club", m4_desc: "Status dziecka, alergie i kontrola odbioru za pomocą 4-cyfrowego PIN-u.",
+        sec1_t: "Izolacja danych obiektu", sec1_d: "Dane każdego resortu są w pełni odseparowane od innych hoteli.",
+        sec2_t: "HTTPS i uprawnienia ról", sec2_d: "Szyfrowana transmisja oraz podział ról między działami.",
+        sec3_t: "Zgodność z RODO i KVKK", sec3_d: "Minimalizacja danych bez zbędnych zgód aplikacji.",
+        plan_kicker: "Modele wdrożenia", plan_title: "Elastyczne dopasowanie do obiektu",
+        p1_k: "Start", p1_t: "Pilotaż", p1_d: "Szybki test w wybranej strefie: basen, plaża lub Kids Club.", p1_cta: "Omów pilotaż",
+        p2_k: "Najczęstszy wybór", p2_t: "Licencja sezonowa", p2_d: "Pełny dostęp dla całego resortu i wszystkich modułów.", p2_cta: "Zapytaj o demo",
+        p3_k: "Grupy", p3_t: "Sieć hoteli", p3_d: "Branding i centralna konfiguracja dla wielu obiektów.", p3_cta: "Kontakt",
+        faq_kicker: "FAQ", faq_title: "Najczęstsze pytania",
+        q1: "Czy goście muszą pobierać aplikację?", a1: "Nie. HOLIX działa w przeglądarce (PWA) od razu po zeskanowaniu QR.",
+        q2: "Czy potrzebny jest dodatkowy sprzęt?", a2: "Nie. Zespół korzysta z obecnych smartfonów lub tabletów.",
+        q3: "Jak Kids Club chroni odbiór dzieci?", a3: "Każde zgłoszenie ma unikalny 4-cyfrowy kod PIN.",
+        q4: "Jakie języki są obsługiwane?", a4: "Turecki, angielski, niemiecki, rosyjski, polski oraz 20+ innych języków z tłumaczeniem.",
+        demo_kicker: "Dla właścicieli i dyrektorów", demo_title: "Umów 10-minutowe demo.",
+        demo_desc: "Formularz otworzy gotowy szkic e-maila lub skopiuj nasz adres bezpośrednio.",
+        btn_copy: "Kopiuj", copied: "Skopiowano ✓", btn_close: "Zamknij",
+        f_name: "Imię i nazwisko", f_hotel: "Nazwa hotelu", f_role: "Stanowisko", f_rooms: "Liczba pokoi", f_contact: "E-mail lub telefon", f_submit: "Wyślij zgłoszenie",
+        role_gm: "Dyrektor generalny / Właściciel", role_gr: "Kierownik Guest Relations", role_fb: "Kierownik F&B / Operacji", role_ent: "Kierownik animacji",
+        legal_privacy: "Polityka prywatności", legal_terms: "Regulamin"
+      }
+    };
+
+    const legalContent = {
+      kvkk: {
+        tr: {
+          title: 'KVKK Aydınlatma Özeti',
+          body: 'HOLIX tanıtım sitesi üzerinden iletilen iletişim bilgileri yalnızca demo planlaması ve kurumsal bilgilendirme amacıyla işlenir; üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için holixhotels@gmail.com adresine ulaşabilirsiniz.'
+        },
+        en: {
+          title: 'KVKK Privacy Notice Summary',
+          body: 'Contact details submitted through the HOLIX showcase are used solely for demo scheduling and B2B inquiries, never shared with third parties for marketing. Contact holixhotels@gmail.com for requests.'
+        },
+        de: {
+          title: 'KVKK-Datenschutzhinweis',
+          body: 'Über die HOLIX-Website übermittelte Kontaktdaten dienen ausschließlich der Demo-Planung und B2B-Kommunikation. Kontakt: holixhotels@gmail.com.'
+        },
+        ru: {
+          title: 'Уведомление KVKK',
+          body: 'Контактные данные используются только для организации демо и деловой переписки. Связь: holixhotels@gmail.com.'
+        },
+        pl: {
+          title: 'Informacja KVKK',
+          body: 'Dane kontaktowe służą wyłącznie do umówienia prezentacji i kontaktu B2B. Kontakt: holixhotels@gmail.com.'
+        }
+      },
+      privacy: {
+        tr: {
+          title: 'Gizlilik Politikası',
+          body: 'Bu web sitesi minimum veri prensibiyle çalışır ve reklam amaçlı takip çerezi kullanmaz. Demo formu doğrudan e-posta istemcinizi açar; sunucularımızda form verisi depolanmaz.'
+        },
+        en: {
+          title: 'Privacy Policy',
+          body: 'This site follows data minimization and uses no advertising trackers. The demo form opens your email client directly; no form submissions are stored on our servers.'
+        },
+        de: {
+          title: 'Datenschutzerklärung',
+          body: 'Keine Werbe-Tracker. Das Formular öffnet Ihr E-Mail-Programm; auf unseren Servern werden keine Formulardaten gespeichert.'
+        },
+        ru: {
+          title: 'Политика конфиденциальности',
+          body: 'Без рекламных трекеров. Форма открывает почтовый клиент; данные форм не хранятся на сервере.'
+        },
+        pl: {
+          title: 'Polityka prywatności',
+          body: 'Brak trackerów reklamowych. Formularz otwiera klienta poczty; dane nie są zapisywane na serwerze.'
+        }
+      },
+      terms: {
+        tr: {
+          title: 'Kullanım Koşulları',
+          body: 'Sitede yer alan modül ve ekran önizlemeleri tanıtım amaçlıdır. Tesis bazlı pilot kurulum ve lisans kapsamı taraflar arasındaki yazılı anlaşmayla belirlenir.'
+        },
+        en: {
+          title: 'Terms of Use',
+          body: 'Module descriptions and screen previews are for informational purposes. Property-level pilot scope and licensing terms are defined by written agreement.'
+        },
+        de: {
+          title: 'Nutzungsbedingungen',
+          body: 'Modulbeschreibungen und Ansichten dienen Informationszwecken. Pilot- und Lizenzumfang werden vertraglich vereinbart.'
+        },
+        ru: {
+          title: 'Условия использования',
+          body: 'Описания модулей и экранов носят информационный характер. Объём пилота и лицензии фиксируется в договоре.'
+        },
+        pl: {
+          title: 'Regulamin',
+          body: 'Opisy modułów i podglądy mają charakter informacyjny. Zakres pilotażu i licencji określa umowa.'
+        }
+      }
+    };
+
     let currentLang = 'tr';
     let activeLegalKey = null;
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'tr' ? 'en' : 'tr';
+    function setLanguage(lang) {
+      currentLang = translations[lang] ? lang : 'tr';
       document.documentElement.lang = currentLang;
-      document.getElementById('langToggle').textContent = currentLang === 'tr' ? 'EN' : 'TR';
-      document.querySelectorAll('[data-tr][data-en]').forEach(el => {
-        el.textContent = el.getAttribute(`data-${currentLang}`);
+      document.getElementById('langSelect').value = currentLang;
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.textContent = translations[currentLang][key];
+        }
       });
+
       if (activeLegalKey && !document.getElementById('legalModal').classList.contains('hidden')) {
         renderLegal(activeLegalKey);
       }
@@ -549,9 +829,10 @@
     function copyEmail() {
       navigator.clipboard.writeText('holixhotels@gmail.com');
       const btn = document.getElementById('copyBtn');
-      btn.textContent = currentLang === 'tr' ? 'Kopyalandı ✓' : 'Copied ✓';
+      const t = translations[currentLang];
+      btn.innerHTML = `holixhotels@gmail.com • <span>${t.copied}</span>`;
       setTimeout(() => {
-        btn.innerHTML = `holixhotels@gmail.com • <span data-tr="Kopyala" data-en="Copy">${currentLang === 'tr' ? 'Kopyala' : 'Copy'}</span>`;
+        btn.innerHTML = `holixhotels@gmail.com • <span data-i18n="btn_copy">${t.btn_copy}</span>`;
       }, 2000);
     }
 
@@ -570,41 +851,8 @@
       window.location.href = `mailto:holixhotels@gmail.com?subject=${subject}&body=${body}`;
     }
 
-    const legalContent = {
-      kvkk: {
-        tr: {
-          title: 'KVKK Aydınlatma Özeti',
-          body: 'HOLIX tanıtım sitesi üzerinden iletilen iletişim bilgileri yalnızca demo planlaması ve kurumsal bilgilendirme amacıyla işlenir; üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için holixhotels@gmail.com adresine ulaşabilirsiniz.'
-        },
-        en: {
-          title: 'KVKK Privacy Notice Summary',
-          body: 'Contact details submitted through the HOLIX showcase are used solely for demo scheduling and B2B inquiries, never shared with third parties for marketing. Contact holixhotels@gmail.com for requests.'
-        }
-      },
-      privacy: {
-        tr: {
-          title: 'Gizlilik Politikası',
-          body: 'Bu web sitesi minimum veri prensibiyle çalışır ve reklam amaçlı takip çerezi kullanmaz. Demo formu doğrudan e-posta istemcinizi açar; sunucularımızda form verisi depolanmaz.'
-        },
-        en: {
-          title: 'Privacy Policy',
-          body: 'This site follows data minimization and uses no advertising trackers. The demo form opens your email client directly; no form submissions are stored on our servers.'
-        }
-      },
-      terms: {
-        tr: {
-          title: 'Kullanım Koşulları',
-          body: 'Sitede yer alan modül ve ekran önizlemeleri tanıtım amaçlıdır. Tesis bazlı pilot kurulum ve lisans kapsamı taraflar arasındaki yazılı anlaşmayla belirlenir.'
-        },
-        en: {
-          title: 'Terms of Use',
-          body: 'Module descriptions and screen previews are for informational purposes. Property-level pilot scope and licensing terms are defined by written agreement.'
-        }
-      }
-    };
-
     function renderLegal(key) {
-      const item = legalContent[key][currentLang];
+      const item = legalContent[key][currentLang] || legalContent[key].en;
       document.getElementById('legalTitle').textContent = item.title;
       document.getElementById('legalBody').textContent = item.body;
     }
@@ -618,6 +866,13 @@
     function closeLegal() {
       document.getElementById('legalModal').classList.add('hidden');
     }
+
+    (function initLang() {
+      const browserLang = (navigator.language || 'tr').slice(0, 2).toLowerCase();
+      setLanguage(translations[browserLang] ? browserLang : 'tr');
+    })();
   </script>
 </body>
 </html>
+
+```
