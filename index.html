@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HOLIX. | Hotel Experience Platform</title>
   <meta name="description" content="4 ve 5 yıldızlı resort oteller için uygulama indirmeden çalışan QR tabanlı misafir deneyimi ve operasyon platformu." />
+  <link rel="canonical" href="https://holixhotels.com/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://holixhotels.com/" />
+  <meta property="og:title" content="HOLIX. | Hotel Experience Platform" />
+  <meta property="og:description" content="Uygulama indirmeden çalışan QR tabanlı şezlong siparişi, canlı etkinlik kontenjanı, süreli duyuru ve 4 haneli PIN'li güvenli Kids Club platformu." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HOLIX. | Hotel Experience Platform" />
+  <meta name="twitter:description" content="Rethink resort operations. One single QR, zero app downloads." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D2B4E'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='%23FFFFFF'%3EH%3Ctspan fill='%232E8B3D'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,7 +45,6 @@
   <!-- Navbar -->
   <header class="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Exact Brand Logo -->
       <a href="#" class="flex flex-col leading-none group">
         <span class="text-2xl md:text-3xl font-black tracking-tight text-holixNavy">
           HOLI<span class="text-holixGreen">X.</span>
@@ -41,10 +54,11 @@
         </span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-holixNavy/80">
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-holixNavy/80">
         <a href="#modules" class="hover:text-holixGreen transition" data-tr="Modüller" data-en="Modules">Modüller</a>
-        <a href="#multilang" class="hover:text-holixGreen transition" data-tr="Çoklu Dil & GR" data-en="Multi-Language & GR">Çoklu Dil & GR</a>
-        <a href="#how" class="hover:text-holixGreen transition" data-tr="Nasıl Çalışır?" data-en="How It Works">Nasıl Çalışır?</a>
+        <a href="#tour" class="hover:text-holixGreen transition" data-tr="Önizleme" data-en="Preview">Önizleme</a>
+        <a href="#plans" class="hover:text-holixGreen transition" data-tr="Modeller" data-en="Plans">Modeller</a>
+        <a href="#faq" class="hover:text-holixGreen transition" data-tr="SSS" data-en="FAQ">SSS</a>
         <a href="#demo" class="hover:text-holixGreen transition" data-tr="İletişim" data-en="Contact">İletişim</a>
       </nav>
 
@@ -85,9 +99,9 @@
              data-tr="10 Dakikalık Demo Planla" data-en="Book a 10-Min Live Demo">
             10 Dakikalık Demo Planla
           </a>
-          <a href="#modules" class="px-7 py-3.5 rounded-full border-2 border-holixNavy/15 bg-white text-holixNavy font-bold hover:border-holixGreen hover:text-holixGreen transition"
-             data-tr="Modülleri İncele" data-en="Explore Modules">
-            Modülleri İncele
+          <a href="#tour" class="px-7 py-3.5 rounded-full border-2 border-holixNavy/15 bg-white text-holixNavy font-bold hover:border-holixGreen hover:text-holixGreen transition"
+             data-tr="Etkileşimli Önizleme" data-en="Interactive Preview">
+            Etkileşimli Önizleme
           </a>
         </div>
       </div>
@@ -166,8 +180,100 @@
     </div>
   </section>
 
+  <!-- Interactive Product Tour -->
+  <section id="tour" class="max-w-7xl mx-auto px-6 pt-24 pb-10">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Etkileşimli Önizleme" data-en="Interactive Preview">Etkileşimli Önizleme</p>
+      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Sistemin sahada nasıl aktığını görün" data-en="See how HOLIX flows on the resort floor">Sistemin sahada nasıl aktığını görün</h2>
+    </div>
+
+    <div class="flex flex-wrap justify-center gap-3 mb-8">
+      <button onclick="switchTab('guest')" id="tab-guest" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixNavy text-white transition" data-tr="1. Misafir QR Ekranı" data-en="1. Guest QR View">1. Misafir QR Ekranı</button>
+      <button onclick="switchTab('staff')" id="tab-staff" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixSurface text-holixNavy hover:bg-gray-200 transition" data-tr="2. Servis Kuyruğu" data-en="2. Staff Service Queue">2. Servis Kuyruğu</button>
+      <button onclick="switchTab('kids')" id="tab-kids" class="tour-tab px-5 py-2.5 rounded-full text-sm font-bold bg-holixSurface text-holixNavy hover:bg-gray-200 transition" data-tr="3. Kids Club PIN" data-en="3. Kids Club PIN">3. Kids Club PIN</button>
+    </div>
+
+    <div class="rounded-3xl border border-gray-200 bg-holixSurface p-6 md:p-10">
+      <!-- Tab: Guest -->
+      <div id="panel-guest" class="tour-panel grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-tr="Uygulama İndirme Yok" data-en="Zero App Downloads">Uygulama İndirme Yok</span>
+          <h3 class="text-2xl font-black text-holixNavy" data-tr="Misafir şezlongdaki QR'ı okutur, saniyeler içinde işlem yapar." data-en="Guests scan the sunbed QR and take action in seconds.">Misafir şezlongdaki QR'ı okutur, saniyeler içinde işlem yapar.</h3>
+          <p class="text-slate-600 leading-relaxed" data-tr="Oda numarası veya konum bilgisi otomatik eşleşir. İçecek siparişi, havlu talebi, günlük yoga rezervasyonu veya Guest Relations mesajı tek dokunuşla iletilir." data-en="Location tags attach automatically. Beverage orders, towel requests, yoga bookings, or Guest Relations messages are sent in one tap.">Oda numarası veya konum bilgisi otomatik eşleşir. İçecek siparişi, havlu talebi, günlük yoga rezervasyonu veya Guest Relations mesajı tek dokunuşla iletilir.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gray-200 p-5 shadow-md space-y-3">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-400 border-b pb-3">
+            <span>HOLI<span class="text-holixGreen">X.</span></span>
+            <span>SUNBED #42 • MAIN POOL</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-holixGreenLight/70 border border-holixGreen/20 flex items-center justify-between">
+            <span class="text-sm font-bold text-holixNavy" data-tr="Soğuk İçecek & Bar Siparişi" data-en="Cold Drinks & Bar Order">Soğuk İçecek & Bar Siparişi</span>
+            <span class="text-xs font-bold text-holixGreen">→</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-holixSurface flex items-center justify-between">
+            <span class="text-sm font-bold text-holixNavy" data-tr="Günün Etkinlikleri (Canlı Kontenjan)" data-en="Today's Activities (Live Spots)">Günün Etkinlikleri (Canlı Kontenjan)</span>
+            <span class="text-xs font-bold text-holixNavy/60">14/20</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-holixSurface flex items-center justify-between">
+            <span class="text-sm font-bold text-holixNavy" data-tr="Guest Relations'a Yaz (Otomatik Çeviri)" data-en="Message Guest Relations (Auto-Translate)">Guest Relations'a Yaz (Otomatik Çeviri)</span>
+            <span class="text-xs font-bold text-holixNavy/60">TR/EN/DE/RU</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Staff -->
+      <div id="panel-staff" class="tour-panel hidden grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-tr="Rol Bazlı Ekran" data-en="Role-Based Dashboard">Rol Bazlı Ekran</span>
+          <h3 class="text-2xl font-black text-holixNavy" data-tr="Her departman yalnızca kendi işini görür." data-en="Every department sees only what matters to them.">Her departman yalnızca kendi işini görür.</h3>
+          <p class="text-slate-600 leading-relaxed" data-tr="Bar ekibi şezlong siparişlerini, eğlence müdürü etkinlik doluluğunu, Guest Relations ise çok dilli talepleri tek sade kuyrukta yönetir; karmaşık Excel ve mesaj grupları biter." data-en="Bar staff manage sunbed orders, entertainment managers track activity capacity, and Guest Relations handles multilingual requests from one clean queue.">Bar ekibi şezlong siparişlerini, eğlence müdürü etkinlik doluluğunu, Guest Relations ise çok dilli talepleri tek sade kuyrukta yönetir; karmaşık Excel ve mesaj grupları biter.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gray-200 p-5 shadow-md space-y-3 text-sm">
+          <div class="flex items-center justify-between border-b pb-3">
+            <span class="font-bold text-holixNavy" data-tr="Aktif Sipariş Kuyruğu" data-en="Active Service Queue">Aktif Sipariş Kuyruğu</span>
+            <span class="text-xs font-bold text-holixGreen">3 open</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50 border border-amber-200">
+            <div>
+              <p class="font-bold text-holixNavy">Sunbed #42 • 2x Iced Latte</p>
+              <p class="text-xs text-slate-500">Main Pool • 01:12</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-amber-200 text-amber-900 text-xs font-bold" data-tr="Hazırlanıyor" data-en="Preparing">Hazırlanıyor</span>
+          </div>
+          <div class="flex items-center justify-between p-3 rounded-xl bg-holixSurface">
+            <div>
+              <p class="font-bold text-holixNavy">Cabana #05 • Towel Service</p>
+              <p class="text-xs text-slate-500">Beach Pier • 00:45</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-holixGreenLight text-holixGreen text-xs font-bold" data-tr="Yeni" data-en="New">Yeni</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Kids Club -->
+      <div id="panel-kids" class="tour-panel hidden grid md:grid-cols-2 gap-8 items-center">
+        <div class="space-y-4">
+          <span class="px-3 py-1 rounded-full bg-holixGreenLight text-holixGreen text-xs font-bold uppercase" data-tr="Yüksek Güvenlik" data-en="High Security">Yüksek Güvenlik</span>
+          <h3 class="text-2xl font-black text-holixNavy" data-tr="Alerji uyarısı ve 4 haneli PIN ile güvenli teslim." data-en="Allergy alerts and 4-digit PIN pickup verification.">Alerji uyarısı ve 4 haneli PIN ile güvenli teslim.</h3>
+          <p class="text-slate-600 leading-relaxed" data-tr="Çocuk teslim alınırken görevli ebeveynden 4 haneli tekil PIN kodunu doğrular. Özel sağlık ve alerji notları kayıt kartında her zaman görünür kalır." data-en="During pickup, staff verifies the parent's unique 4-digit PIN code. Critical allergy and medical notes remain visibly pinned on the active card.">Çocuk teslim alınırken görevli ebeveynden 4 haneli tekil PIN kodunu doğrular. Özel sağlık ve alerji notları kayıt kartında her zaman görünür kalır.</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-gray-200 p-6 shadow-md text-center space-y-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-tr="Teslim Doğrulama" data-en="Pickup Verification">Teslim Doğrulama</p>
+          <div class="inline-block px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold" data-tr="⚠ Alerji Notu Aktif (Kuruyemiş)" data-en="⚠ Allergy Alert Active (Nuts)">⚠ Alerji Notu Aktif (Kuruyemiş)</div>
+          <div class="flex justify-center gap-3 pt-2">
+            <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixNavy/20 flex items-center justify-center text-2xl font-black text-holixNavy">4</span>
+            <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixNavy/20 flex items-center justify-center text-2xl font-black text-holixNavy">8</span>
+            <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixNavy/20 flex items-center justify-center text-2xl font-black text-holixNavy">2</span>
+            <span class="w-12 h-14 rounded-xl bg-holixSurface border-2 border-holixGreen flex items-center justify-center text-2xl font-black text-holixGreen">9</span>
+          </div>
+          <p class="text-xs text-slate-500" data-tr="Sadece doğru PIN girildiğinde çıkış onaylanır." data-en="Release is logged only when the matching PIN is entered.">Sadece doğru PIN girildiğinde çıkış onaylanır.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4 Core Modules -->
-  <section id="modules" class="max-w-7xl mx-auto px-6 py-24">
+  <section id="modules" class="max-w-7xl mx-auto px-6 py-20">
     <div class="max-w-2xl mb-14">
       <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Çözüm Modülleri" data-en="Core Modules">Çözüm Modülleri</p>
       <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Otel operasyonunu tek merkezde toplayan 4 güçlü akış" data-en="Four essential resort workflows unified in one platform">Otel operasyonunu tek merkezde toplayan 4 güçlü akış</h2>
@@ -208,93 +314,211 @@
     </div>
   </section>
 
-  <!-- Multi-Language & Guest Relations -->
-  <section id="multilang" class="bg-holixSurface border-y border-gray-200 py-20">
-    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
-      <div class="space-y-5">
-        <p class="text-holixGreen text-xs font-bold uppercase tracking-widest" data-tr="Uluslararası Resortlar İçin" data-en="Built for International Resorts">Uluslararası Resortlar İçin</p>
-        <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Guest Relations ekibiniz her dili konuşmasa bile hiçbir talep kaybolmaz." data-en="No guest request is ever lost—even when staff doesn't speak the dialect.">Guest Relations ekibiniz her dili konuşmasa bile hiçbir talep kaybolmaz.</h2>
-        <p class="text-slate-600 leading-relaxed" data-tr="Misafir kendi dilinde veya bölgesel lehçesiyle yazdığında; sistem görevliye hem çevrilmiş metni hem de orijinal mesajı yan yana gösterir. Görevli kendi bildiği dilde yanıtlar, mesaj misafire kendi dilinde ulaşır." data-en="When a guest writes in their native language or regional dialect, staff sees both the translated message and the preserved original text side by side—and replies in their own language.">
-          Misafir kendi dilinde veya bölgesel lehçesiyle yazdığında; sistem görevliye hem çevrilmiş metni hem de orijinal mesajı yan yana gösterir. Görevli kendi bildiği dilde yanıtlar, mesaj misafire kendi dilinde ulaşır.
-        </p>
+  <!-- Security & Privacy Trust Strip -->
+  <section class="bg-holixSurface border-y border-gray-200 py-14">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-6">
+      <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-holixNavy text-white flex items-center justify-center font-bold">✓</div>
+        <div>
+          <h4 class="font-bold text-holixNavy" data-tr="Tesis Bazlı Veri İzolasyonu" data-en="Tenant-Isolated Data">Tesis Bazlı Veri İzolasyonu</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-tr="Her otelin operasyon, personel ve misafir kayıtları diğer tesislerden tamamen izole tutulur." data-en="Each resort's operational, staff, and guest records stay strictly isolated from other properties.">Her otelin operasyon, personel ve misafir kayıtları diğer tesislerden tamamen izole tutulur.</p>
+        </div>
       </div>
-
-      <div class="rounded-3xl border border-gray-200 bg-white p-7 shadow-lg shadow-holixNavy/5 space-y-4">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
-          <span data-tr="Çift Katmanlı Mesaj Görünümü" data-en="Dual-Layer Message View">Çift Katmanlı Mesaj Görünümü</span>
-          <span class="px-2.5 py-1 rounded-full bg-holixGreenLight text-holixGreen font-bold">DE • RU • EN • TR</span>
+      <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-holixGreen text-white flex items-center justify-center font-bold">✓</div>
+        <div>
+          <h4 class="font-bold text-holixNavy" data-tr="HTTPS & Rol Bazlı Yetki" data-en="HTTPS & Role-Based Access">HTTPS & Rol Bazlı Yetki</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-tr="Tüm trafik şifrelenir; servis, animasyon, Kids Club ve yönetim rolleri birbirinden ayrıdır." data-en="All traffic is encrypted; service, animation, Kids Club, and management roles are strictly separated.">Tüm trafik şifrelenir; servis, animasyon, Kids Club ve yönetim rolleri birbirinden ayrıdır.</p>
         </div>
-        <div class="p-4 rounded-2xl bg-holixGreenLight/70 border border-holixGreen/20">
-          <p class="text-[11px] font-bold uppercase text-holixGreen mb-1" data-tr="Çevrilmiş Metin (Görevli Görünümü)" data-en="Translated Text (Staff View)">Çevrilmiş Metin (Görevli Görünümü)</p>
-          <p class="text-sm font-semibold text-holixNavy" data-tr="“Havuz kenarındaki şemsiyemiz kırık, 22 numaralı şezlongda destek rica ediyoruz.”" data-en="“Our poolside umbrella is broken; we kindly request assistance at sunbed #22.”">“Havuz kenarındaki şemsiyemiz kırık, 22 numaralı şezlongda destek rica ediyoruz.”</p>
-        </div>
-        <div class="p-4 rounded-2xl bg-holixSurface border border-gray-200">
-          <p class="text-[11px] font-bold uppercase text-slate-400 mb-1" data-tr="Orijinal Metin (Kayıtlı)" data-en="Original Text (Preserved)">Orijinal Metin (Kayıtlı)</p>
-          <p class="text-sm text-slate-600 italic">“Der Sonnenschirm bei Liege 22 ist kaputt, könnten Sie bitte jemanden schicken?”</p>
+      </div>
+      <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-gray-200">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-holixNavy text-white flex items-center justify-center font-bold">✓</div>
+        <div>
+          <h4 class="font-bold text-holixNavy" data-tr="KVKK & GDPR Odaklı Tasarım" data-en="KVKK & GDPR Mindful Design">KVKK & GDPR Odaklı Tasarım</h4>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-tr="Minimum veri prensibiyle çalışır; gereksiz kişisel veri ve uygulama izni talep etmez." data-en="Built on data minimization—no unnecessary personal data or app store permissions.">Minimum veri prensibiyle çalışır; gereksiz kişisel veri ve uygulama izni talep etmez.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- How It Works -->
-  <section id="how" class="max-w-7xl mx-auto px-6 py-24">
+  <!-- Pilot & Licensing Models -->
+  <section id="plans" class="max-w-7xl mx-auto px-6 py-24">
     <div class="text-center max-w-2xl mx-auto mb-14">
-      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Hızlı Kurulum" data-en="Fast Deployment">Hızlı Kurulum</p>
-      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Donanım beklemeden 3 adımda yayında" data-en="Go live in 3 steps with zero extra hardware">Donanım beklemeden 3 adımda yayında</h2>
+      <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Kurulum Modelleri" data-en="Deployment Models">Kurulum Modelleri</p>
+      <h2 class="text-3xl md:text-4xl font-black text-holixNavy" data-tr="Tesisinizin ölçeğine uygun esnek yapı" data-en="Flexible plans tailored to your property">Tesisinizin ölçeğine uygun esnek yapı</h2>
     </div>
 
     <div class="grid md:grid-cols-3 gap-6">
-      <div class="p-8 rounded-3xl border border-gray-200 bg-holixSurface/60">
-        <span class="text-holixGreen font-black text-3xl">01</span>
-        <h3 class="text-lg font-bold text-holixNavy mt-3 mb-2" data-tr="Otel & Alan Tanımlama" data-en="Resort & Zone Setup">Otel & Alan Tanımlama</h3>
-        <p class="text-sm text-slate-600 leading-relaxed" data-tr="Havuz, plaj, Kids Club ve etkinlik noktalarınız için özel QR kodlar oluşturulur." data-en="Generate dedicated QR codes for pools, beach areas, tables, and Kids Club.">Havuz, plaj, Kids Club ve etkinlik noktalarınız için özel QR kodlar oluşturulur.</p>
+      <div class="p-8 rounded-3xl border border-gray-200 bg-white flex flex-col">
+        <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-tr="Başlangıç" data-en="Starter">Başlangıç</p>
+        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-tr="Pilot Tesis" data-en="Pilot Resort">Pilot Tesis</h3>
+        <p class="text-sm text-slate-600 mb-6" data-tr="Tek bir alanda (havuz, plaj veya Kids Club) hızlı deneme ve ekip uyumu için." data-en="Fast trial and team onboarding in a focused zone like pool, beach, or Kids Club.">Tek bir alanda (havuz, plaj veya Kids Club) hızlı deneme ve ekip uyumu için.</p>
+        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
+          <li data-tr="• QR alan kurulumu" data-en="• QR zone setup">• QR alan kurulumu</li>
+          <li data-tr="• 10 dakikalık ekip eğitimi" data-en="• 10-min staff onboarding">• 10 dakikalık ekip eğitimi</li>
+          <li data-tr="• Doğrudan destek hattı" data-en="• Direct setup support">• Doğrudan destek hattı</li>
+        </ul>
+        <a href="#demo" class="w-full text-center py-3 rounded-full border-2 border-holixNavy/15 font-bold text-sm hover:border-holixGreen hover:text-holixGreen transition" data-tr="Pilot Görüşmesi" data-en="Discuss Pilot">Pilot Görüşmesi</a>
       </div>
-      <div class="p-8 rounded-3xl border border-gray-200 bg-holixSurface/60">
-        <span class="text-holixGreen font-black text-3xl">02</span>
-        <h3 class="text-lg font-bold text-holixNavy mt-3 mb-2" data-tr="Ekip Paneli Erişimi" data-en="Staff Dashboard Access">Ekip Paneli Erişimi</h3>
-        <p class="text-sm text-slate-600 leading-relaxed" data-tr="Guest Relations, servis, animasyon ve yönetim ekipleri kendi sade ekranlarını anında kullanır." data-en="Guest Relations, service, animation, and management teams work from clean role-based views.">Guest Relations, servis, animasyon ve yönetim ekipleri kendi sade ekranlarını anında kullanır.</p>
+
+      <div class="p-8 rounded-3xl border-2 border-holixGreen bg-holixGreenLight/30 flex flex-col shadow-lg">
+        <p class="text-xs font-bold uppercase tracking-widest text-holixGreen" data-tr="En Tercih Edilen" data-en="Most Popular">En Tercih Edilen</p>
+        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-tr="Sezonluk Lisans" data-en="Seasonal License">Sezonluk Lisans</h3>
+        <p class="text-sm text-slate-600 mb-6" data-tr="Tüm tesis genelinde şezlong, etkinlik, duyuru, GR ve Kids Club akışları." data-en="Full-property access covering sunbed orders, activities, GR, and Kids Club.">Tüm tesis genelinde şezlong, etkinlik, duyuru, GR ve Kids Club akışları.</p>
+        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
+          <li data-tr="• Tüm 4 çekirdek modül" data-en="• All 4 core modules">• Tüm 4 çekirdek modül</li>
+          <li data-tr="• Çok dilli çeviri altyapısı" data-en="• Multi-language translation">• Çok dilli çeviri altyapısı</li>
+          <li data-tr="• Sınırsız departman ekranı" data-en="• Unlimited staff screens">• Sınırsız departman ekranı</li>
+        </ul>
+        <a href="#demo" class="w-full text-center py-3 rounded-full bg-holixGreen text-white font-bold text-sm hover:bg-green-700 transition" data-tr="Teklif & Demo İste" data-en="Request Quote & Demo">Teklif & Demo İste</a>
       </div>
-      <div class="p-8 rounded-3xl border border-gray-200 bg-holixSurface/60">
-        <span class="text-holixGreen font-black text-3xl">03</span>
-        <h3 class="text-lg font-bold text-holixNavy mt-3 mb-2" data-tr="Tek QR ile Tüm Tatil" data-en="One Scan for the Whole Stay">Tek QR ile Tüm Tatil</h3>
-        <p class="text-sm text-slate-600 leading-relaxed" data-tr="Misafir PWA desteğiyle uygulama indirmeden tüm tatil boyunca hizmetlere tek dokunuşla ulaşır." data-en="With PWA support, guests keep HOLIX on their home screen with zero app store downloads.">Misafir PWA desteğiyle uygulama indirmeden tüm tatil boyunca hizmetlere tek dokunuşla ulaşır.</p>
+
+      <div class="p-8 rounded-3xl border border-gray-200 bg-white flex flex-col">
+        <p class="text-xs font-bold uppercase tracking-widest text-holixNavy/60" data-tr="Kurumsal" data-en="Enterprise">Kurumsal</p>
+        <h3 class="text-2xl font-black text-holixNavy mt-2 mb-3" data-tr="Çoklu Tesis / Grup" data-en="Multi-Property Group">Çoklu Tesis / Grup</h3>
+        <p class="text-sm text-slate-600 mb-6" data-tr="Birden fazla oteli olan gruplar için merkezi marka uyarlaması ve özel yapılandırma." data-en="Custom branding and centralized setup for hotel groups operating multiple resorts.">Birden fazla oteli olan gruplar için merkezi marka uyarlaması ve özel yapılandırma.</p>
+        <ul class="space-y-2.5 text-sm text-slate-700 mb-8 flex-1">
+          <li data-tr="• Özel marka teması" data-en="• Custom brand styling">• Özel marka teması</li>
+          <li data-tr="• Tesis bazlı yönetim erişimi" data-en="• Per-property admin access">• Tesis bazlı yönetim erişimi</li>
+          <li data-tr="• Öncelikli geliştirme desteği" data-en="• Priority onboarding">• Öncelikli geliştirme desteği</li>
+        </ul>
+        <a href="#demo" class="w-full text-center py-3 rounded-full border-2 border-holixNavy/15 font-bold text-sm hover:border-holixGreen hover:text-holixGreen transition" data-tr="İletişime Geç" data-en="Contact Us">İletişime Geç</a>
       </div>
     </div>
   </section>
 
-  <!-- Demo / Contact Section -->
-  <section id="demo" class="max-w-5xl mx-auto px-6 pb-24">
-    <div class="rounded-3xl bg-holixNavy text-white p-10 md:p-16 text-center space-y-6 shadow-xl">
-      <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest" data-tr="Otel Sahipleri & Yöneticiler İçin" data-en="For Hotel Owners & General Managers">Otel Sahipleri & Yöneticiler İçin</p>
-      <h2 class="text-3xl md:text-4xl font-black" data-tr="10 dakikalık canlı demo ile HOLIX'i tesisinizde görün." data-en="See HOLIX in action with a 10-minute live demo.">10 dakikalık canlı demo ile HOLIX'i tesisinizde görün.</h2>
-      <p class="text-blue-100/80 max-w-xl mx-auto" data-tr="Tesisinize özel pilot kurulum ve demo planlamak için doğrudan ekibimizle iletişime geçebilirsiniz." data-en="Reach out to our team directly to schedule a live walkthrough tailored to your resort.">
-        Tesisinize özel pilot kurulum ve demo planlamak için doğrudan ekibimizle iletişime geçebilirsiniz.
-      </p>
-
-      <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="mailto:holixhotels@gmail.com?subject=HOLIX%20Demo%20Talebi" class="px-8 py-4 rounded-full bg-holixGreen text-white font-bold hover:bg-green-600 transition shadow-md">
-          holixhotels@gmail.com
-        </a>
-        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full border border-white/25 text-white font-bold hover:bg-white/10 transition" data-tr="LinkedIn Sayfamız" data-en="LinkedIn Page">
-          LinkedIn Sayfamız
-        </a>
+  <!-- FAQ Section -->
+  <section id="faq" class="bg-holixSurface border-y border-gray-200 py-20">
+    <div class="max-w-4xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <p class="text-holixGreen text-xs font-bold uppercase tracking-widest mb-2" data-tr="Sıkça Sorulan Sorular" data-en="FAQ">Sıkça Sorulan Sorular</p>
+        <h2 class="text-3xl font-black text-holixNavy" data-tr="Karar vermeden önce merak edilenler" data-en="Common questions before getting started">Karar vermeden önce merak edilenler</h2>
       </div>
+
+      <div class="space-y-3">
+        <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
+          <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
+            <span data-tr="Misafirlerin uygulama indirmesi gerekiyor mu?" data-en="Do guests need to download an app?">Misafirlerin uygulama indirmesi gerekiyor mu?</span>
+            <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Hayır. HOLIX tamamen tarayıcı tabanlı (PWA) çalışır; misafir QR kodu okutur ve hiçbir mağaza indirmesi olmadan doğrudan kullanır." data-en="No. HOLIX runs as a browser-based PWA. Guests scan the QR code and start using it immediately with zero app store downloads.">Hayır. HOLIX tamamen tarayıcı tabanlı (PWA) çalışır; misafir QR kodu okutur ve hiçbir mağaza indirmesi olmadan doğrudan kullanır.</p>
+        </details>
+
+        <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
+          <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
+            <span data-tr="Kurulum için ekstra donanım veya PMS entegrasyonu şart mı?" data-en="Is extra hardware or PMS integration required?">Kurulum için ekstra donanım veya PMS entegrasyonu şart mı?</span>
+            <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Hayır. Personel mevcut telefon veya tabletinden paneli açar. Başlangıçta hiçbir karmaşık PMS entegrasyonu gerekmeden aynı gün yayına alınabilir." data-en="No. Staff uses existing phones or tablets. You can go live quickly without waiting on complex PMS integrations.">Hayır. Personel mevcut telefon veya tabletinden paneli açar. Başlangıçta hiçbir karmaşık PMS entegrasyonu gerekmeden aynı gün yayına alınabilir.</p>
+        </details>
+
+        <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
+          <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
+            <span data-tr="Kids Club'da yanlış kişiye teslim riski nasıl önleniyor?" data-en="How does Kids Club prevent unauthorized pickup?">Kids Club'da yanlış kişiye teslim riski nasıl önleniyor?</span>
+            <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Her kayıt için 4 haneli tekil PIN kodu oluşturulur. Görevli teslim sırasında bu kodu doğrulamadan çıkış işlemi tamamlanmaz; alerji notları ise ekranda belirgin şekilde yer alır." data-en="Each registration gets a unique 4-digit PIN. Pickup is completed only when staff verifies that PIN, and allergy alerts stay clearly visible.">Her kayıt için 4 haneli tekil PIN kodu oluşturulur. Görevli teslim sırasında bu kodu doğrulamadan çıkış işlemi tamamlanmaz; alerji notları ise ekranda belirgin şekilde yer alır.</p>
+        </details>
+
+        <details class="group rounded-2xl bg-white border border-gray-200 p-5 open:border-holixGreen transition">
+          <summary class="flex cursor-pointer items-center justify-between font-bold text-holixNavy list-none">
+            <span data-tr="Hangi diller destekleniyor?" data-en="Which languages are supported?">Hangi diller destekleniyor?</span>
+            <span class="text-holixGreen text-xl font-black group-open:rotate-45 transition">+</span>
+          </summary>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed" data-tr="Arayüz ve mesajlaşma akışı başta Türkçe, İngilizce, Almanca ve Rusça olmak üzere uluslararası misafir profillerine uygun çok dilli yapıdadır." data-en="Designed for international resorts, supporting TR, EN, DE, RU and dual-layer translation for guest messages.">Arayüz ve mesajlaşma akışı başta Türkçe, İngilizce, Almanca ve Rusça olmak üzere uluslararası misafir profillerine uygun çok dilli yapıdadır.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Form & Contact -->
+  <section id="demo" class="max-w-5xl mx-auto px-6 py-24">
+    <div class="rounded-3xl bg-holixNavy text-white p-8 md:p-14 shadow-xl grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-5 space-y-5">
+        <p class="text-emerald-400 text-xs font-bold uppercase tracking-widest" data-tr="Otel Sahipleri & Yöneticiler İçin" data-en="For Hotel Owners & General Managers">Otel Sahipleri & Yöneticiler İçin</p>
+        <h2 class="text-3xl font-black leading-tight" data-tr="10 dakikalık canlı demo planlayın." data-en="Schedule a 10-minute live demo.">10 dakikalık canlı demo planlayın.</h2>
+        <p class="text-blue-100/80 text-sm leading-relaxed" data-tr="Formu doldurduğunuzda hazır e-posta taslağı açılır veya doğrudan adresimizi kopyalayıp bize yazabilirsiniz." data-en="Submitting opens a pre-filled email draft, or you can copy our address directly.">Formu doldurduğunuzda hazır e-posta taslağı açılır veya doğrudan adresimizi kopyalayıp bize yazabilirsiniz.</p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <button onclick="copyEmail()" id="copyBtn" class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-sm font-bold hover:bg-white/20 transition">
+            holixhotels@gmail.com • <span data-tr="Kopyala" data-en="Copy">Kopyala</span>
+          </button>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-white/20 text-sm font-bold hover:bg-white/10 transition">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <form onsubmit="submitDemoForm(event)" class="lg:col-span-7 bg-white text-holixNavy rounded-2xl p-6 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1" data-tr="Ad Soyad" data-en="Full Name">Ad Soyad</label>
+            <input id="fName" required type="text" placeholder="Ahmet Yılmaz" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" data-tr="Otel Adı" data-en="Resort / Hotel Name">Otel Adı</label>
+            <input id="fHotel" required type="text" placeholder="Grand Resort & Spa" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-1" data-tr="Rolünüz" data-en="Your Role">Rolünüz</label>
+            <select id="fRole" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen bg-white">
+              <option value="Genel Müdür / Sahip">Genel Müdür / Sahip</option>
+              <option value="Guest Relations Müdürü">Guest Relations Müdürü</option>
+              <option value="F&B / Operasyon Müdürü">F&B / Operasyon Müdürü</option>
+              <option value="Eğlence / Animasyon Müdürü">Eğlence / Animasyon Müdürü</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" data-tr="Yaklaşık Oda Sayısı" data-en="Approx. Rooms">Yaklaşık Oda Sayısı</label>
+            <input id="fRooms" type="number" min="1" placeholder="250" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" data-tr="İletişim (E-posta veya Telefon)" data-en="Email or Phone">İletişim (E-posta veya Telefon)</label>
+          <input id="fContact" required type="text" placeholder="ornek@otel.com" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-holixGreen text-white font-bold hover:bg-green-700 transition shadow-sm" data-tr="Demo Talebini Gönder" data-en="Send Demo Request">
+          Demo Talebini Gönder
+        </button>
+      </form>
     </div>
   </section>
 
   <!-- Footer -->
   <footer class="border-t border-gray-200 bg-white py-10">
-    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500">
       <div class="flex items-center gap-2">
         <span class="font-black text-holixNavy tracking-tight">HOLI<span class="text-holixGreen">X.</span></span>
         <span>— Hotel Experience Platform © 2026</span>
       </div>
-      <p>holixhotels.com • holixhotels@gmail.com</p>
+      <div class="flex flex-wrap items-center gap-5 text-xs font-semibold">
+        <button onclick="openLegal('kvkk')" class="hover:text-holixGreen transition">KVKK</button>
+        <button onclick="openLegal('privacy')" class="hover:text-holixGreen transition" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</button>
+        <button onclick="openLegal('terms')" class="hover:text-holixGreen transition" data-tr="Kullanım Koşulları" data-en="Terms of Use">Kullanım Koşulları</button>
+        <span class="text-slate-400">holixhotels.com • holixhotels@gmail.com</span>
+      </div>
     </div>
   </footer>
 
+  <!-- Legal Modal -->
+  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLegal()">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl space-y-4" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="legalTitle" class="text-lg font-black text-holixNavy">Bilgi</h3>
+        <button onclick="closeLegal()" class="text-slate-400 hover:text-holixNavy font-bold text-xl">×</button>
+      </div>
+      <p id="legalBody" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="text-right pt-2">
+        <button onclick="closeLegal()" class="px-5 py-2 rounded-full bg-holixNavy text-white text-xs font-bold" data-tr="Kapat" data-en="Close">Kapat</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     let currentLang = 'tr';
+
     function toggleLanguage() {
       currentLang = currentLang === 'tr' ? 'en' : 'tr';
       document.documentElement.lang = currentLang;
@@ -302,6 +526,68 @@
       document.querySelectorAll('[data-tr][data-en]').forEach(el => {
         el.textContent = el.getAttribute(`data-${currentLang}`);
       });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tour-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tour-tab').forEach(b => {
+        b.classList.remove('bg-holixNavy', 'text-white');
+        b.classList.add('bg-holixSurface', 'text-holixNavy');
+      });
+      const active = document.getElementById(`tab-${tab}`);
+      active.classList.remove('bg-holixSurface', 'text-holixNavy');
+      active.classList.add('bg-holixNavy', 'text-white');
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('holixhotels@gmail.com');
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = currentLang === 'tr' ? 'Kopyalandı ✓' : 'Copied ✓';
+      setTimeout(() => {
+        btn.innerHTML = `holixhotels@gmail.com • <span data-tr="Kopyala" data-en="Copy">${currentLang === 'tr' ? 'Kopyala' : 'Copy'}</span>`;
+      }, 2000);
+    }
+
+    function submitDemoForm(e) {
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      const hotel = document.getElementById('fHotel').value.trim();
+      const role = document.getElementById('fRole').value;
+      const rooms = document.getElementById('fRooms').value || '-';
+      const contact = document.getElementById('fContact').value.trim();
+
+      const subject = encodeURIComponent(`HOLIX Demo Talebi - ${hotel}`);
+      const body = encodeURIComponent(
+        `Ad Soyad: ${name}\nOtel: ${hotel}\nRol: ${role}\nOda Sayısı: ${rooms}\nİletişim: ${contact}`
+      );
+      window.location.href = `mailto:holixhotels@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    const legalContent = {
+      kvkk: {
+        title: 'KVKK Aydınlatma Özeti',
+        body: 'HOLIX tanıtım sitesi üzerinden iletilen iletişim bilgileri yalnızca demo planlaması ve kurumsal bilgilendirme amacıyla işlenir; üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için holixhotels@gmail.com adresine ulaşabilirsiniz.'
+      },
+      privacy: {
+        title: 'Gizlilik Politikası',
+        body: 'Bu web sitesi minimum veri prensibiyle çalışır ve reklam amaçlı takip çerezi kullanmaz. Demo formu doğrudan e-posta istemcinizi açar; sunucularımızda form verisi depolanmaz.'
+      },
+      terms: {
+        title: 'Kullanım Koşulları',
+        body: 'Sitede yer alan modül ve ekran önizlemeleri tanıtım amaçlıdır. Tesis bazlı pilot kurulum ve lisans kapsamı taraflar arasındaki yazılı anlaşmayla belirlenir.'
+      }
+    };
+
+    function openLegal(key) {
+      document.getElementById('legalTitle').textContent = legalContent[key].title;
+      document.getElementById('legalBody').textContent = legalContent[key].body;
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+
+    function closeLegal() {
+      document.getElementById('legalModal').classList.add('hidden');
     }
   </script>
 </body>
