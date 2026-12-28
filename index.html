@@ -443,7 +443,7 @@
           <button onclick="copyEmail()" id="copyBtn" class="px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-sm font-bold hover:bg-white/20 transition">
             holixhotels@gmail.com • <span data-tr="Kopyala" data-en="Copy">Kopyala</span>
           </button>
-          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-white/20 text-sm font-bold hover:bg-white/10 transition">
+          <a href="https://www.linkedin.com/in/holix-hotels-809050458/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full border border-white/20 text-sm font-bold hover:bg-white/10 transition">
             LinkedIn
           </a>
         </div>
@@ -464,10 +464,10 @@
           <div>
             <label class="block text-xs font-bold mb-1" data-tr="Rolünüz" data-en="Your Role">Rolünüz</label>
             <select id="fRole" class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-holixGreen bg-white">
-              <option value="Genel Müdür / Sahip">Genel Müdür / Sahip</option>
-              <option value="Guest Relations Müdürü">Guest Relations Müdürü</option>
-              <option value="F&B / Operasyon Müdürü">F&B / Operasyon Müdürü</option>
-              <option value="Eğlence / Animasyon Müdürü">Eğlence / Animasyon Müdürü</option>
+              <option value="General Manager / Owner" data-tr="Genel Müdür / Sahip" data-en="General Manager / Owner">Genel Müdür / Sahip</option>
+              <option value="Guest Relations Manager" data-tr="Guest Relations Müdürü" data-en="Guest Relations Manager">Guest Relations Müdürü</option>
+              <option value="F&B / Operations Manager" data-tr="F&B / Operasyon Müdürü" data-en="F&B / Operations Manager">F&B / Operasyon Müdürü</option>
+              <option value="Entertainment / Animation Manager" data-tr="Eğlence / Animasyon Müdürü" data-en="Entertainment / Animation Manager">Eğlence / Animasyon Müdürü</option>
             </select>
           </div>
           <div>
@@ -494,6 +494,7 @@
         <span>— Hotel Experience Platform © 2026</span>
       </div>
       <div class="flex flex-wrap items-center gap-5 text-xs font-semibold">
+        <a href="https://www.linkedin.com/in/holix-hotels-809050458/" target="_blank" rel="noopener noreferrer" class="hover:text-holixGreen transition">LinkedIn</a>
         <button onclick="openLegal('kvkk')" class="hover:text-holixGreen transition">KVKK</button>
         <button onclick="openLegal('privacy')" class="hover:text-holixGreen transition" data-tr="Gizlilik Politikası" data-en="Privacy Policy">Gizlilik Politikası</button>
         <button onclick="openLegal('terms')" class="hover:text-holixGreen transition" data-tr="Kullanım Koşulları" data-en="Terms of Use">Kullanım Koşulları</button>
@@ -518,6 +519,7 @@
 
   <script>
     let currentLang = 'tr';
+    let activeLegalKey = null;
 
     function toggleLanguage() {
       currentLang = currentLang === 'tr' ? 'en' : 'tr';
@@ -526,6 +528,9 @@
       document.querySelectorAll('[data-tr][data-en]').forEach(el => {
         el.textContent = el.getAttribute(`data-${currentLang}`);
       });
+      if (activeLegalKey && !document.getElementById('legalModal').classList.contains('hidden')) {
+        renderLegal(activeLegalKey);
+      }
     }
 
     function switchTab(tab) {
@@ -567,22 +572,46 @@
 
     const legalContent = {
       kvkk: {
-        title: 'KVKK Aydınlatma Özeti',
-        body: 'HOLIX tanıtım sitesi üzerinden iletilen iletişim bilgileri yalnızca demo planlaması ve kurumsal bilgilendirme amacıyla işlenir; üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için holixhotels@gmail.com adresine ulaşabilirsiniz.'
+        tr: {
+          title: 'KVKK Aydınlatma Özeti',
+          body: 'HOLIX tanıtım sitesi üzerinden iletilen iletişim bilgileri yalnızca demo planlaması ve kurumsal bilgilendirme amacıyla işlenir; üçüncü taraflarla pazarlama amacıyla paylaşılmaz. Talepleriniz için holixhotels@gmail.com adresine ulaşabilirsiniz.'
+        },
+        en: {
+          title: 'KVKK Privacy Notice Summary',
+          body: 'Contact details submitted through the HOLIX showcase are used solely for demo scheduling and B2B inquiries, never shared with third parties for marketing. Contact holixhotels@gmail.com for requests.'
+        }
       },
       privacy: {
-        title: 'Gizlilik Politikası',
-        body: 'Bu web sitesi minimum veri prensibiyle çalışır ve reklam amaçlı takip çerezi kullanmaz. Demo formu doğrudan e-posta istemcinizi açar; sunucularımızda form verisi depolanmaz.'
+        tr: {
+          title: 'Gizlilik Politikası',
+          body: 'Bu web sitesi minimum veri prensibiyle çalışır ve reklam amaçlı takip çerezi kullanmaz. Demo formu doğrudan e-posta istemcinizi açar; sunucularımızda form verisi depolanmaz.'
+        },
+        en: {
+          title: 'Privacy Policy',
+          body: 'This site follows data minimization and uses no advertising trackers. The demo form opens your email client directly; no form submissions are stored on our servers.'
+        }
       },
       terms: {
-        title: 'Kullanım Koşulları',
-        body: 'Sitede yer alan modül ve ekran önizlemeleri tanıtım amaçlıdır. Tesis bazlı pilot kurulum ve lisans kapsamı taraflar arasındaki yazılı anlaşmayla belirlenir.'
+        tr: {
+          title: 'Kullanım Koşulları',
+          body: 'Sitede yer alan modül ve ekran önizlemeleri tanıtım amaçlıdır. Tesis bazlı pilot kurulum ve lisans kapsamı taraflar arasındaki yazılı anlaşmayla belirlenir.'
+        },
+        en: {
+          title: 'Terms of Use',
+          body: 'Module descriptions and screen previews are for informational purposes. Property-level pilot scope and licensing terms are defined by written agreement.'
+        }
       }
     };
 
+    function renderLegal(key) {
+      const item = legalContent[key][currentLang];
+      document.getElementById('legalTitle').textContent = item.title;
+      document.getElementById('legalBody').textContent = item.body;
+    }
+
     function openLegal(key) {
-      document.getElementById('legalTitle').textContent = legalContent[key].title;
-      document.getElementById('legalBody').textContent = legalContent[key].body;
+      activeLegalKey = key;
+      renderLegal(key);
       document.getElementById('legalModal').classList.remove('hidden');
     }
 
